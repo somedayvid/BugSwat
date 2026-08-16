@@ -15,7 +15,8 @@ public class MosquitoMovement : MonoBehaviour
     public UnityEvent<MosquitoStates, GameObject> OnSquashed;
     public UnityEvent<MosquitoStates, GameObject> OnDrained;
     public Rigidbody2D rb;
-    public GameObject player;
+    private Transform chaser;
+    private Rigidbody2D chaserRB;
 
     private Vector3 movementVect;
     private float speed = 1f;
@@ -31,6 +32,7 @@ public class MosquitoMovement : MonoBehaviour
     void Start()
     {
         currentMS = MosquitoStates.Attract;
+        chaserRB = chaser.GetComponent<Rigidbody2D>();
     }
 
     // Update is called once per frame
@@ -41,10 +43,15 @@ public class MosquitoMovement : MonoBehaviour
 
     private IEnumerator SeekNewPosition()
     {
-        float waitTime = Random.Range(seekLowerRange, seekUpperRange);
-        yield return new WaitForSeconds(waitTime);
-        //potentially have the mosquito manuever an invisible gameobejct with a collider around so that when it moves it into something it can collide with, then
-        //it will move towards it and then shrink the search circle
+        if(currentMS != MosquitoStates.Suck || currentMS != MosquitoStates.Draining){
+            float waitTime = Random.Range(seekLowerRange, seekUpperRange);
+            yield return new WaitForSeconds(waitTime);
+            Vector2 seekPos = Random.insideUnitCircle * maxRadius;
+            chaserRB.MovePosition(seekPos);
+            StartCoroutine(SeekNewPosition());
+            //potentially have the mosquito manuever an invisible gameobejct with a collider around so that when it moves it into something it can collide with, then
+            //it will move towards it and then shrink the search circle
+        }
     }
 
     private void FSM()
@@ -52,7 +59,8 @@ public class MosquitoMovement : MonoBehaviour
         switch (currentMS)
         {
             case MosquitoStates.Attract:
-                rb.linearVelocity = Vector2.left * speed;
+                Vector2 linVel = chaser.position + transform.position; 
+                rb.linearVelocity = linVel.normalized * speed;
             break;
             case MosquitoStates.Scout:
             
