@@ -1,0 +1,36 @@
+using UnityEngine;
+using System.Collections.Generic;
+using System;
+
+public class DialogueBank
+{
+    public List<string> OG_PreemptiveList;
+    public List<string> OG_SquashedList;
+    public List<string> OG_DrainedList;
+    //I want to prevent repeating dialogue but also if the game does somehow go on too long
+    //because some person wants to continue squashing mosquitos over and over again.
+    //then we should randomize the list of dialogue first, then gothrough it in order, and
+    //then once we reach the end of the pieces of dialogue that are available we shuffle it again
+    //or we have two lsits for each and one has less weight so its possible to get a repeat but not
+    //likely at all, especially back to back
+    //then once the main list has nothing we just create a new list for the used ones,
+    //actually we can continue to create a new list each time that a piece of dialogue gets used and cycling thorugh them
+    //with weights so every time a piece of dialogue is said it goes to a list with a lower weight in the random scale
+    //thne whena list is empty we discard it and shift the weights over one.
+}
+
+public class SceneManager : MonoBehaviour
+{
+    
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+}
