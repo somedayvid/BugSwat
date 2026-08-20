@@ -66,7 +66,7 @@ public class MosquitoMovement : MonoBehaviour
         switch (currentMS)
         {
             case MosquitoStates.Attract:
-                curChaserPos = RecursiveCloserPosition(AttractConditional);
+                curChaserPos = RecursiveCloserPosition();
             break;
             case MosquitoStates.Scout:
                 // curChaserPos = RecursiveCloserPosition(ScoutConditional);
@@ -74,7 +74,7 @@ public class MosquitoMovement : MonoBehaviour
             break;
             case MosquitoStates.SeekSpot:
                 maxRadius -= 0.5f;
-                curChaserPos = RecursiveCloserPosition(AttractConditional);
+                curChaserPos = RecursiveCloserPosition();
                 if(maxRadius <= 0.5f && OnBody)
                 {
                     currentMS = MosquitoStates.Suck;
@@ -105,29 +105,17 @@ public class MosquitoMovement : MonoBehaviour
         OnBody = onBody;
     }
 
-    private bool AttractConditional(Vector2 newPos)
+    private Vector2 RecursiveCloserPosition()
     {
-        return Vector2.Distance(newPos, Vector2.zero) >= previousDistance;
-    }
-
-    private bool ScoutConditional(Vector2 newPos)
-    {
-        return scoutFlipper != OnBody;
-    }
-
-    private Vector2 RecursiveCloserPosition(Func<Vector2, bool> conditional)
-    {
-        Vector2 newPos = new Vector2(transform.position.x, transform.position.y) + UnityEngine.Random.insideUnitCircle * maxRadius;
-        if(conditional(newPos))
+        for(int i = 0; i < 20; i++)
         {
-            newPos *= -1;
-            if(conditional(newPos))
+            Vector2 newPos = new Vector2(transform.position.x, transform.position.y) + UnityEngine.Random.insideUnitCircle * maxRadius;
+            if(Vector2.Distance(newPos, Vector2.zero) < previousDistance)
             {
-                newPos = RecursiveCloserPosition(conditional);
+                return newPos;
             }
         }
-        scoutFlipper = !scoutFlipper;
-        return newPos;
+        return transform.position;
     }
 
     private void FSM()
