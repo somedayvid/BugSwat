@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -54,6 +55,8 @@ public class MosquitoMovement : MonoBehaviour
         FSM();
     }
 
+    private float waitTime;
+
     public Vector2 curChaserPos;
     public float previousDistance = float.MaxValue;
     private bool scoutFlipper = false;
@@ -67,6 +70,7 @@ public class MosquitoMovement : MonoBehaviour
             break;
             case MosquitoStates.Scout:
                 // curChaserPos = RecursiveCloserPosition(ScoutConditional);
+                scoutFlipper = !scoutFlipper;
             break;
             case MosquitoStates.SeekSpot:
                 maxRadius -= 0.5f;
@@ -88,7 +92,7 @@ public class MosquitoMovement : MonoBehaviour
         if(currentMS != MosquitoStates.Suck){
             //inefficient but whatever for now
             previousDistance = Vector2.Distance(curChaserPos, Vector2.zero);
-            float waitTime = UnityEngine.Random.Range(seekLowerRange, seekUpperRange);
+            waitTime = UnityEngine.Random.Range(seekLowerRange, seekUpperRange);
             yield return new WaitForSeconds(waitTime);
             StartCoroutine(SeekNewPosition());
         }
@@ -133,26 +137,44 @@ public class MosquitoMovement : MonoBehaviour
             case MosquitoStates.Attract:
                 chaserRB.MovePosition(curChaserPos);
                 Vector2 linVel = chaser.position - transform.position; 
-                rb.linearVelocity = linVel.normalized * speed;
+                linVel.Normalize();
+                float noise = Mathf.PerlinNoise(Time.time * 2f, 30f);
+                float angle = (noise - 0.5f) * 2f * 90f;
+
+                Vector2 jitteredDirection = Quaternion.Euler(0f, 0f, angle) * linVel;
+
+                rb.linearVelocity = jitteredDirection * speed/waitTime;
             break;
             case MosquitoStates.Scout:
+                // chaserRB.MovePosition(curChaserPos);
+                // linVel = chaser.position - transform.position; 
+                // rb.linearVelocity = linVel.normalized * speed;
+
+                // if (OnBody != scoutFlipper && OnBody)
+                // {
+                //     chaserRB.linearVelocity 
+                // }
+                // else
+                // {
+                    
+                // }
+                // chaserRB.linearVelocity = chaser.position.normalized * speed;
+
+                // if (!OnBody){
+                //     chaserRB.linearVelocity *= -1;
+                // }
+
+                // //instead of 
+                // if(timesToFlipScout <= 0)
+                // {
+                //     currentMS = MosquitoStates.SeekSpot;
+                // }
+
+            break;
+            case MosquitoStates.SeekSpot:
                 chaserRB.MovePosition(curChaserPos);
                 linVel = chaser.position - transform.position; 
                 rb.linearVelocity = linVel.normalized * speed;
-                chaserRB.linearVelocity = chaser.position.normalized * speed;
-
-                if (!OnBody){
-                    chaserRB.linearVelocity *= -1;
-                }
-
-                //instead of 
-                if(timesToFlipScout <= 0)
-                {
-                    currentMS = MosquitoStates.SeekSpot;
-                }
-            break;
-            case MosquitoStates.SeekSpot:
-
             break;
             case MosquitoStates.Suck:
             case MosquitoStates.Draining:
@@ -175,10 +197,11 @@ public class MosquitoMovement : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        if(currentMS == MosquitoStates.Scout){
-            timesToFlipScout--;
-        }
-        else { currentMS = MosquitoStates.Scout; }
+        // if(currentMS == MosquitoStates.Scout){
+        //     timesToFlipScout--;
+        // }
+        // else { currentMS = MosquitoStates.Scout; }
+        currentMS = MosquitoStates.SeekSpot;
     }
 
     void OnTriggerExit2D(Collider2D collision)
@@ -191,7 +214,7 @@ public class MosquitoMovement : MonoBehaviour
     void OnMouseDown()
     {
         print("This bug is dead");
-        OnSquashed.Invoke(currentMS, gameObject);
+        OnSquashed.Invoke(currentMS, gameObject.transform.parent.gameObject);
     }
 
     //we should look to a random point within the mosquito's range and then ahve it seek to it, but then have it recalculate the position it wants to get to after a random
