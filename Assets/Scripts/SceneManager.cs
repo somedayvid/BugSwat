@@ -1,6 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System;
+using TMPro;
+using System.Collections;
+using UnityEngine.Events;
 
 public class DialogueBank
 {
@@ -21,11 +24,17 @@ public class DialogueBank
 
 public class SceneManager : MonoBehaviour
 {
+    [HideInInspector]
+    public UnityEvent<bool> PanelSwitch;
+    public GameObject panel;
+    public TextMeshProUGUI txt;
+
     public void TriggerScene(DialogueType dt)
     {
         switch (dt)
         {
             case DialogueType.Squashed:
+            //set the text here.
                 print("Thi is a squashed dialogue");
             break;
             case DialogueType.Preemptive:
@@ -35,5 +44,16 @@ public class SceneManager : MonoBehaviour
                 print("This a drained dialoeu");
             break;
         }
+        StartCoroutine("PanelAction");
+    }
+
+    private IEnumerator PanelAction()
+    {
+        print("HELLOW");
+        PanelSwitch.Invoke(false);
+        panel.SetActive(true);
+        yield return new WaitForSeconds(1.5f);
+        PanelSwitch.Invoke(true);
+        panel.SetActive(false);
     }
 }

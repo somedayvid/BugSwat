@@ -20,9 +20,9 @@ public class GameManager : MonoBehaviour
     public SceneManager sm;
     public LetterBoxingManager lbm;
     private Dictionary<DialogueType, int[]> dialogueTypeThreshholds;
+    public bool canClick = true;
 
-    private float timeBetweenSpawns = 1.0f;
-
+    private float timeBetweenSpawns = 5.0f;
 
     void Start()
     {
@@ -33,7 +33,11 @@ public class GameManager : MonoBehaviour
         }
         mm.TriggerDialogue.AddListener(EvaluateTrigger);
 
+        canClick = true;
+
         StartCoroutine("SpawnTimer");
+
+        sm.PanelSwitch.AddListener(OnPanel);
     }
 
     /// <summary>
@@ -64,6 +68,11 @@ public class GameManager : MonoBehaviour
         float vectory = UnityEngine.Random.Range(y + padding, height - padding);
 
         return new Vector2(vectorx, vectory);
+    }
+
+    private void OnPanel(bool canPlayerClick)
+    {
+        canClick = canPlayerClick;
     }
 
     /// <summary>
@@ -131,10 +140,5 @@ public class GameManager : MonoBehaviour
             typeDict[1] *= 2;
             //then we have to do somethign with it we have to trigger the scene which also prevents player ability to play!!!
         }
-    }
-
-    void OnDrawGizmos()
-    {
-        // Gizmos.DrawCube();
     }
 }
