@@ -7,10 +7,10 @@ public class MosquitoManager : MonoBehaviour
 {
     [HideInInspector]
     public UnityEvent<MosquitoStates, GameObject> TriggerDialogue;
-    public List<GameObject> liveMosList;
-    public List<GameObject> deadMosList;
-
+    public Transform liveMosParent;
+    public Transform deadMosParent;
     public GameObject mosquitoPrefab;
+    public GameManager gm;
 
     /// <summary>
     /// Spawns a mosquito at a random position within the space of the screen.
@@ -18,20 +18,19 @@ public class MosquitoManager : MonoBehaviour
     public void SpawnMosquito(Vector2 spawnPos)
     {
         GameObject mos;
-        if(deadMosList.Count > 0)
+        if(deadMosParent.childCount > 0)
         {
-            mos = deadMosList[0];
-            liveMosList.Add(deadMosList[0]);
-            deadMosList.RemoveAt(0);
+            mos = deadMosParent.GetChild(0).gameObject;
+            mos.transform.SetParent(liveMosParent);
         }
         else
         {
-            mos = Instantiate(mosquitoPrefab);
+            mos = Instantiate(mosquitoPrefab, liveMosParent, false);
+            MosquitoMovement mm = mos.GetComponentInChildren<MosquitoMovement>();
+            mm.OnSquashed.AddListener(Squashed);
+            mm.OnDrained.AddListener(InvokeMosquitoEvent);
         }
 
-        MosquitoMovement mm = mos.GetComponentInChildren<MosquitoMovement>();
-        mm.OnSquashed.AddListener(Squashed);
-        mm.OnDrained.AddListener(InvokeMosquitoEvent);
         mos.transform.position = spawnPos;
         mos.SetActive(true);
     }
@@ -43,8 +42,11 @@ public class MosquitoManager : MonoBehaviour
     /// <param name="mosObj">The mosquito's gameobject</param>
     private void Squashed(MosquitoStates state, GameObject mosObj)
     {
-        mosObj.SetActive(false);
-        InvokeMosquitoEvent(state, mosObj);
+        if(gm.canClick){
+            mosObj.SetActive(false);
+            mosObj.transform.SetParent(deadMosParent);
+            InvokeMosquitoEvent(state, mosObj);
+        }
     }
 
     /// <summary>
