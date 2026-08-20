@@ -4,36 +4,66 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using System;
 using UnityEngine.SceneManagement;
+using System.Collections;
+using UnityEngine.UI;
 
-public class GameManager : MonoBehaviour
-{
-    private enum DialogueType
+public enum DialogueType
     {
         Squashed,
         Preemptive,
         Drained,
         Default,
     }
-
+public class GameManager : MonoBehaviour
+{
     public MosquitoManager mm;
     public SceneManager sm;
+    public LetterBoxingManager lbm;
     private Dictionary<DialogueType, int[]> dialogueTypeThreshholds;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private float timeBetweenSpawns = 1.0f;
+
+
     void Start()
     {
         dialogueTypeThreshholds = new Dictionary<DialogueType, int[]>();
         foreach(DialogueType dt in Enum.GetValues(typeof(DialogueType)))
         {
-            dialogueTypeThreshholds.Add(dt, new int[2] {0, 10});
+            dialogueTypeThreshholds.Add(dt, new int[2] {0, 1});
         }
         mm.TriggerDialogue.AddListener(EvaluateTrigger);
+
+        StartCoroutine("SpawnTimer");
     }
 
-    // Update is called once per frame
-    void Update()
+    /// <summary>
+    /// A timer whose time can change.
+    /// </summary>
+    /// <returns>new WaitForSeconds</returns>
+    private IEnumerator SpawnTimer()
     {
-        
+        yield return new WaitForSeconds(timeBetweenSpawns);
+        mm.SpawnMosquito(RandomSpawnLocation());
+        StartCoroutine(SpawnTimer());
+    }
+
+    float padding = 1f;
+
+    public RectTransform gizmosRect;
+
+    private Vector2 RandomSpawnLocation()
+    {
+        int listIndex = UnityEngine.Random.Range(0,4);
+        Transform t = lbm.boxList[listIndex];
+
+        float x = t.transform.position.x;
+        float y = t.transform.position.y;
+        float width = t.GetComponent<SpriteRenderer>().bounds.size.x;
+        float height = t.GetComponent<SpriteRenderer>().bounds.size.y;
+        float vectorx = UnityEngine.Random.Range(x + padding, width - padding);
+        float vectory = UnityEngine.Random.Range(y + padding, height - padding);
+
+        return new Vector2(vectorx, vectory);
     }
 
     /// <summary>
@@ -77,6 +107,12 @@ public class GameManager : MonoBehaviour
         //0 is the current count, 1 is the threshold
         if(typeDict[0] >= typeDict[1])
         {
+            sm.TriggerScene(dt);
+            if(dt == DialogueType.Drained || dt == DialogueType.Preemptive)
+            {
+                print("decrease!");
+                lbm.DecreaseSpace();
+            }
             typeDict[0] = 0;
             //reconsider this 2x multiplier. the idea is that the pace of the game is sped up because of the increased spawn rate right? 
             //then every single time that a certain number of drains is performed on the player the letterboxing gets tighter, then
@@ -95,5 +131,10 @@ public class GameManager : MonoBehaviour
             typeDict[1] *= 2;
             //then we have to do somethign with it we have to trigger the scene which also prevents player ability to play!!!
         }
+    }
+
+    void OnDrawGizmos()
+    {
+        // Gizmos.DrawCube();
     }
 }

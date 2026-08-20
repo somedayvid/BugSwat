@@ -5,28 +5,17 @@ using System.Collections;
 
 public class MosquitoManager : MonoBehaviour
 {
+    [HideInInspector]
     public UnityEvent<MosquitoStates, GameObject> TriggerDialogue;
     public List<GameObject> liveMosList;
     public List<GameObject> deadMosList;
 
-    private float timeBetweenSpawns = 10.0f;
     public GameObject mosquitoPrefab;
-
-    /// <summary>
-    /// A timer whose time can change.
-    /// </summary>
-    /// <returns>new WaitForSeconds</returns>
-    private IEnumerator SpawnTimer()
-    {
-        yield return new WaitForSeconds(timeBetweenSpawns);
-        SpawnMosquito();
-        StartCoroutine(SpawnTimer());
-    }
 
     /// <summary>
     /// Spawns a mosquito at a random position within the space of the screen.
     /// </summary>
-    private void SpawnMosquito()
+    public void SpawnMosquito(Vector2 spawnPos)
     {
         GameObject mos;
         if(deadMosList.Count > 0)
@@ -40,10 +29,10 @@ public class MosquitoManager : MonoBehaviour
             mos = Instantiate(mosquitoPrefab);
         }
 
-        MosquitoMovement mm = mos.GetComponent<MosquitoMovement>();
+        MosquitoMovement mm = mos.GetComponentInChildren<MosquitoMovement>();
         mm.OnSquashed.AddListener(Squashed);
         mm.OnDrained.AddListener(InvokeMosquitoEvent);
-        //also move it to a random new location here within the letterboxd space
+        mos.transform.position = spawnPos;
         mos.SetActive(true);
     }
 

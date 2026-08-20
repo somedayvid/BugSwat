@@ -21,16 +21,19 @@ public class DialogueBank
 
 public class SceneManager : MonoBehaviour
 {
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void TriggerScene(DialogueType dt)
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        switch (dt)
+        {
+            case DialogueType.Squashed:
+                print("Thi is a squashed dialogue");
+            break;
+            case DialogueType.Preemptive:
+                print("This a preemptive dialouge");
+            break;
+            case DialogueType.Drained:
+                print("This a drained dialoeu");
+            break;
+        }
     }
 }
