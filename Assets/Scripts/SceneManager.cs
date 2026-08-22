@@ -49,7 +49,6 @@ public class SceneManager : MonoBehaviour
 
     private IEnumerator PanelAction()
     {
-        print("HELLOW");
         PanelSwitch.Invoke(false);
         panel.SetActive(true);
         yield return new WaitForSeconds(1.5f);

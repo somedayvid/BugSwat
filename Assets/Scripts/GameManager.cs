@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
     public MosquitoManager mm;
     public SceneManager sm;
     public LetterBoxingManager lbm;
+    public HeadManager hm;
     private Dictionary<DialogueType, int[]> dialogueTypeThreshholds;
     public bool canClick = true;
 
@@ -36,6 +37,8 @@ public class GameManager : MonoBehaviour
         canClick = true;
 
         StartCoroutine("SpawnTimer");
+
+        hm.ActivateHead();
 
         sm.PanelSwitch.AddListener(OnPanel);
     }
@@ -57,17 +60,19 @@ public class GameManager : MonoBehaviour
 
     private Vector2 RandomSpawnLocation()
     {
-        int listIndex = UnityEngine.Random.Range(0,4);
-        Transform t = lbm.boxList[listIndex];
+        // int listIndex = UnityEngine.Random.Range(0,4);
+        // Transform t = lbm.boxList[listIndex];
 
-        float x = t.transform.position.x;
-        float y = t.transform.position.y;
-        float width = t.GetComponent<SpriteRenderer>().bounds.size.x;
-        float height = t.GetComponent<SpriteRenderer>().bounds.size.y;
-        float vectorx = UnityEngine.Random.Range(x + padding, width - padding);
-        float vectory = UnityEngine.Random.Range(y + padding, height - padding);
+        // float x = t.transform.position.x;
+        // float y = t.transform.position.y;
+        // float width = t.GetComponent<SpriteRenderer>().bounds.size.x;
+        // float height = t.GetComponent<SpriteRenderer>().bounds.size.y;
+        // float vectorx = UnityEngine.Random.Range(x + padding, width - padding);
+        // float vectory = UnityEngine.Random.Range(y + padding, height - padding);
 
-        return new Vector2(vectorx, vectory);
+        
+
+        return new Vector2(-1,-1);
     }
 
     private void OnPanel(bool canPlayerClick)
@@ -117,6 +122,7 @@ public class GameManager : MonoBehaviour
         if(typeDict[0] >= typeDict[1])
         {
             sm.TriggerScene(dt);
+            hm.ActivateHead();
             if(dt == DialogueType.Drained || dt == DialogueType.Preemptive)
             {
                 print("decrease!");
