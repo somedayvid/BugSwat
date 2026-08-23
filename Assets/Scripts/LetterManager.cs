@@ -9,7 +9,8 @@ public class LetterManager : MonoBehaviour
     public Texture2D letterSpriteSheet;
     public Dictionary<char, Sprite[]> charSpriteDictionary;
 
-    public List<SpriteRenderer> sentenceHolders;
+    public List<SpriteRenderer> letterHolder;
+    public Transform sentenceParent;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -31,31 +32,52 @@ public class LetterManager : MonoBehaviour
 
             charSpriteDictionary.Add(alphabet[i], tempArray);
         }
-        UpdateLetters();
+
+        for(int i = 0; i < sentenceParent.childCount - 1; i++)
+        {
+            print(i);
+            letterHolder.Add(sentenceParent.transform.GetChild(i).gameObject.GetComponent<SpriteRenderer>());
+        }    
     }
 
-    public string sentence = "WHATT";
+    private Vector2 sentenceAnchor = new Vector2(1.5f, 3.0f);
 
-    private void UpdateLetters()
+    public void UpdateLetters(string newSentence)
     {
-        for(int i = 0; i < sentence.Length; i++)
+        for(int i = 0; i < newSentence.Length; i++)
         {
-            sentenceHolders[i].sprite = charSpriteDictionary[sentence[i]][0];
+            letterHolder[i].transform.position = new Vector2(sentenceAnchor.x + (i * 512), sentenceAnchor.y);
+            if(newSentence[i] == ' ')
+            {
+                letterHolder[i].sprite = null;
+            }
+            else{ letterHolder[i].sprite = charSpriteDictionary[newSentence[i]][0]; }
+            
         }
-        StartCoroutine("NextFrame");
+        StartCoroutine(NextFrame(newSentence));
     }
 
     private int counter = 0;
 
-    private IEnumerator NextFrame()
+    private IEnumerator NextFrame(string newSentence)
     {
+        newSentence = newSentence.ToUpper();
         counter++;
         if(counter >= 3){ counter = 0; }
-        for(int i = 0; i < sentence.Length; i++)
+        for(int i = 0; i < newSentence.Length; i++)
         {
-            sentenceHolders[i].sprite = charSpriteDictionary[sentence[i]][counter];
+            letterHolder[i].sprite = charSpriteDictionary[newSentence[i]][counter];
         }
         yield return new WaitForSeconds(0.25f);
-        StartCoroutine("NextFrame");
+        StartCoroutine(NextFrame(newSentence));
+    }
+
+    public void StopAnimation()
+    {
+        foreach(SpriteRenderer sr in letterHolder)
+        {
+            sr.sprite = null;
+        }
+        StopAllCoroutines();
     }
 }
