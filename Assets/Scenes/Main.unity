@@ -643,7 +643,6 @@ MonoBehaviour:
   lbm: {fileID: 1157305155}
   hm: {fileID: 1048111339}
   canClick: 0
-  gizmosRect: {fileID: 0}
 --- !u!114 &1157305152
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1272,7 +1271,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3724440503630146285, guid: 8e8ad7fa26d34ad4989ba9bd92b8357c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4819002618196512143, guid: 8e8ad7fa26d34ad4989ba9bd92b8357c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1286,9 +1285,13 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5174554487399439684, guid: 8e8ad7fa26d34ad4989ba9bd92b8357c, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6609739006367874571, guid: 8e8ad7fa26d34ad4989ba9bd92b8357c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7181696795995707054, guid: 8e8ad7fa26d34ad4989ba9bd92b8357c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1340,7 +1343,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: 9aedbd05d3f9d8f48a53b6c52803bc7d, type: 2}
     - target: {fileID: 7870735581513206031, guid: 8e8ad7fa26d34ad4989ba9bd92b8357c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

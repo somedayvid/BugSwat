@@ -56,11 +56,9 @@ public class GameManager : MonoBehaviour
 
     float padding = 1f;
 
-    public RectTransform gizmosRect;
-
     private Vector2 RandomSpawnLocation()
     {
-       Camera cam = Camera.main;
+        Camera cam = Camera.main;
 
         float distance = -cam.transform.position.z;
 
