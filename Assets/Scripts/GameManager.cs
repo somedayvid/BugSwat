@@ -51,7 +51,7 @@ public class GameManager : MonoBehaviour
     {
         yield return new WaitForSeconds(timeBetweenSpawns);
         mm.SpawnMosquito(RandomSpawnLocation());
-        StartCoroutine(SpawnTimer());
+        StartCoroutine("SpawnTimer");
     }
 
     float padding = 1f;
@@ -60,19 +60,51 @@ public class GameManager : MonoBehaviour
 
     private Vector2 RandomSpawnLocation()
     {
-        // int listIndex = UnityEngine.Random.Range(0,4);
-        // Transform t = lbm.boxList[listIndex];
+       Camera cam = Camera.main;
 
-        // float x = t.transform.position.x;
-        // float y = t.transform.position.y;
-        // float width = t.GetComponent<SpriteRenderer>().bounds.size.x;
-        // float height = t.GetComponent<SpriteRenderer>().bounds.size.y;
-        // float vectorx = UnityEngine.Random.Range(x + padding, width - padding);
-        // float vectory = UnityEngine.Random.Range(y + padding, height - padding);
+        float distance = -cam.transform.position.z;
 
+        Vector3 bottomLeft = cam.ViewportToWorldPoint(new Vector3(0, 0, distance));
+        Vector3 topRight = cam.ViewportToWorldPoint(new Vector3(1, 1, distance));
+
+        float padding = 1f;
+
+        Vector2 spawnPosition;
+
+        int side = UnityEngine.Random.Range(0, 4);
+
+        switch (side)
+        {
+            case 0: // Left
+                spawnPosition = new Vector2(
+                    bottomLeft.x - padding,
+                    UnityEngine.Random.Range(bottomLeft.y, topRight.y)
+                );
+                break;
+
+            case 1: // Right
+                spawnPosition = new Vector2(
+                    topRight.x + padding,
+                    UnityEngine.Random.Range(bottomLeft.y, topRight.y)
+                );
+                break;
+
+            case 2: // Bottom
+                spawnPosition = new Vector2(
+                    UnityEngine.Random.Range(bottomLeft.x, topRight.x),
+                    bottomLeft.y - padding
+                );
+                break;
+
+            default: // Top
+                spawnPosition = new Vector2(
+                    UnityEngine.Random.Range(bottomLeft.x, topRight.x),
+                    topRight.y + padding
+                );
+                break;
+        }
         
-
-        return new Vector2(-1,-1);
+        return spawnPosition;
     }
 
     private void OnPanel(bool canPlayerClick)

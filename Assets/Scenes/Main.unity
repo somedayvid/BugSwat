@@ -582,7 +582,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 2
   m_Sprite: {fileID: 21300000, guid: dcb8534930855c245832c264e6e99614, type: 3}
-  m_Color: {r: 0.16981131, g: 0.16981131, b: 0.16981131, a: 1}
+  m_Color: {r: 0.02641511, g: 0.02641511, b: 0.02641511, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -709,6 +709,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc16f98fb50f9d1498c63f4748c4ce27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LetterBoxingManager
+  mask: {fileID: 1319748828}
 --- !u!1 &1319748827
 GameObject:
   m_ObjectHideFlags: 0
@@ -736,8 +737,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.52, y: 0.52, z: 0.52}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 1.16, y: 1.16, z: 1.16}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1265,9 +1266,13 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3187871527551584366, guid: 8e8ad7fa26d34ad4989ba9bd92b8357c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 3724440503630146285, guid: 8e8ad7fa26d34ad4989ba9bd92b8357c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4819002618196512143, guid: 8e8ad7fa26d34ad4989ba9bd92b8357c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1283,7 +1288,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6609739006367874571, guid: 8e8ad7fa26d34ad4989ba9bd92b8357c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7181696795995707054, guid: 8e8ad7fa26d34ad4989ba9bd92b8357c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1329,9 +1334,13 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7787564258027765826, guid: 8e8ad7fa26d34ad4989ba9bd92b8357c, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 9aedbd05d3f9d8f48a53b6c52803bc7d, type: 2}
     - target: {fileID: 7870735581513206031, guid: 8e8ad7fa26d34ad4989ba9bd92b8357c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1228028361947210781}
   - component: {fileID: 1474192877058176228}
-  - component: {fileID: 2887234929309403853}
+  - component: {fileID: 3159920206928014090}
   m_Layer: 0
   m_Name: Body Sprite
   m_TagString: Untagged
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -108846366159388887, guid: d95e09dd84da46549a7c78e0fa17d88b, type: 3}
+  m_Sprite: {fileID: -1685208668749018904, guid: 6d72d7b615e6931499eebe1c5db7ea4c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -92,7 +92,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!95 &2887234929309403853
+--- !u!95 &3159920206928014090
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
