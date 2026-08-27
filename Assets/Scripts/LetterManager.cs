@@ -3,13 +3,14 @@ using TMPro;
 using UnityEngine;
 using System.Collections;
 using Unity.VisualScripting;
+using UnityEngine.UI;
 
 public class LetterManager : MonoBehaviour
 {
     public Texture2D letterSpriteSheet;
     public Dictionary<char, Sprite[]> charSpriteDictionary;
 
-    public List<SpriteRenderer> letterHolder;
+    public List<Image> letterHolder;
     public Transform sentenceParent;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -35,9 +36,10 @@ public class LetterManager : MonoBehaviour
 
         for(int i = 0; i < sentenceParent.childCount - 1; i++)
         {
-            print(i);
-            letterHolder.Add(sentenceParent.transform.GetChild(i).gameObject.GetComponent<SpriteRenderer>());
-        }    
+            letterHolder.Add(sentenceParent.transform.GetChild(i).gameObject.GetComponent<Image>());
+        }
+
+
     }
 
     private Vector2 sentenceAnchor = new Vector2(1.5f, 3.0f);
@@ -51,7 +53,11 @@ public class LetterManager : MonoBehaviour
             {
                 letterHolder[i].sprite = null;
             }
-            else{ letterHolder[i].sprite = charSpriteDictionary[newSentence[i]][0]; }
+            else
+            { 
+                letterHolder[i].sprite = charSpriteDictionary[newSentence[i]][0]; 
+                letterHolder[i].color = new Color32(255,255,255,255);
+            }
             
         }
         StartCoroutine(NextFrame(newSentence));
@@ -66,7 +72,10 @@ public class LetterManager : MonoBehaviour
         if(counter >= 3){ counter = 0; }
         for(int i = 0; i < newSentence.Length; i++)
         {
-            letterHolder[i].sprite = charSpriteDictionary[newSentence[i]][counter];
+            if(newSentence[i] != ' ')
+            {
+                letterHolder[i].sprite = charSpriteDictionary[newSentence[i]][counter];
+            }
         }
         yield return new WaitForSeconds(0.25f);
         StartCoroutine(NextFrame(newSentence));
@@ -74,9 +83,10 @@ public class LetterManager : MonoBehaviour
 
     public void StopAnimation()
     {
-        foreach(SpriteRenderer sr in letterHolder)
+        foreach(Image img in letterHolder)
         {
-            sr.sprite = null;
+            img.sprite = null;
+            img.color = new Color32(255,255,255,0);
         }
         StopAllCoroutines();
     }

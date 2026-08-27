@@ -27,6 +27,7 @@ public class SceneManager : MonoBehaviour
     public string preempt_filepath;
     public string squashed_filepath;
     public string drained_filepath;
+    public float sceneTime = 1.5f;
 
     public List<string> OG_PreemptiveList;
     public List<string> OG_SquashedList;
@@ -44,7 +45,6 @@ public class SceneManager : MonoBehaviour
         dtStringDict.Add(DialogueType.Preemptive, OG_PreemptiveList);
         dtStringDict.Add(DialogueType.Squashed, OG_SquashedList);
         dtStringDict.Add(DialogueType.Drained, OG_DrainedList);
-
     }
 
     public void TriggerScene(DialogueType dt)
@@ -59,7 +59,8 @@ public class SceneManager : MonoBehaviour
         lm.UpdateLetters(sentenceToDisplay);
         PanelSwitch.Invoke(false);
         panel.SetActive(true);
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(sceneTime);
+        lm.StopAnimation();
         PanelSwitch.Invoke(true);
         panel.SetActive(false);
     }
