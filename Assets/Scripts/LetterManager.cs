@@ -42,13 +42,13 @@ public class LetterManager : MonoBehaviour
 
     }
 
-    private Vector2 sentenceAnchor = new Vector2(1.5f, 3.0f);
+    public Transform anchorObj;
 
     public void UpdateLetters(string newSentence)
     {
         for(int i = 0; i < newSentence.Length; i++)
         {
-            letterHolder[i].transform.position = new Vector2(sentenceAnchor.x + (i * 512), sentenceAnchor.y);
+            letterHolder[i].transform.position = new Vector2(anchorObj.position.x + (i * 100), anchorObj.position.y);
             if(newSentence[i] == ' ')
             {
                 letterHolder[i].sprite = null;
