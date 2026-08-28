@@ -38,17 +38,17 @@ public class LetterManager : MonoBehaviour
         {
             letterHolder.Add(sentenceParent.transform.GetChild(i).gameObject.GetComponent<Image>());
         }
-
-
     }
 
     public Transform anchorObj;
 
     public void UpdateLetters(string newSentence)
     {
+        RectTransform rt = anchorObj.GetComponent<RectTransform>();
+        rt.anchoredPosition = new Vector3(UnityEngine.Random.Range(-1500,-1500), UnityEngine.Random.Range(-900,901));
         for(int i = 0; i < newSentence.Length; i++)
         {
-            letterHolder[i].transform.position = new Vector2(anchorObj.position.x + (i * 100), anchorObj.position.y);
+            letterHolder[i].transform.position = new Vector2(anchorObj.position.x + (i * UnityEngine.Random.Range(95,100)), anchorObj.position.y);
             if(newSentence[i] == ' ')
             {
                 letterHolder[i].sprite = null;
@@ -63,18 +63,18 @@ public class LetterManager : MonoBehaviour
         StartCoroutine(NextFrame(newSentence));
     }
 
-    private int counter = 0;
+    private int frameCounter = 0;
 
     private IEnumerator NextFrame(string newSentence)
     {
         newSentence = newSentence.ToUpper();
-        counter++;
-        if(counter >= 3){ counter = 0; }
+        frameCounter++;
+        if(frameCounter >= 3){ frameCounter = 0; }
         for(int i = 0; i < newSentence.Length; i++)
         {
             if(newSentence[i] != ' ')
             {
-                letterHolder[i].sprite = charSpriteDictionary[newSentence[i]][counter];
+                letterHolder[i].sprite = charSpriteDictionary[newSentence[i]][frameCounter];
             }
         }
         yield return new WaitForSeconds(0.25f);
