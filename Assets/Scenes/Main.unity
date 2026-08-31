@@ -3389,15 +3389,9 @@ MonoBehaviour:
   squashed_filepath: 
   drained_filepath: 
   sceneTime: 1.5
-  OG_PreemptiveList:
-  - I DIDNT EVEN DO ANYTHING YET
-  - YOU ARE SO CLOSED OFF
-  - 'YOU CAN TALK TO ME '
-  OG_SquashedList:
-  - WHAT
-  - HUH
-  OG_DrainedList:
-  - WHY ARE YOU SO SKINNY
+  OG_PreemptiveList: []
+  OG_SquashedList: []
+  OG_DrainedList: []
 --- !u!4 &1157305154
 Transform:
   m_ObjectHideFlags: 0
