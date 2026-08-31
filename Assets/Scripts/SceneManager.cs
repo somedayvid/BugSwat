@@ -50,9 +50,9 @@ public class SceneManager : MonoBehaviour
 
     public void TriggerScene(DialogueType dt)
     {
-        int dictIndex = UnityEngine.Random.Range(0, dtStringDict[dt].Count);
-        string grabbedSentence = dtStringDict[dt][dictIndex];
-        StartCoroutine(PanelAction(grabbedSentence));
+        // int dictIndex = UnityEngine.Random.Range(0, dtStringDict[dt].Count);
+        // // string grabbedSentence = dtStringDict[dt][dictIndex];
+        // StartCoroutine(PanelAction(grabbedSentence));
     }
 
     private IEnumerator PanelAction(string sentenceToDisplay)
