@@ -34,7 +34,7 @@ public class SceneManager : MonoBehaviour
     public DialogueContainer squashedList;
     public DialogueContainer drainedList;
 
-    Dictionary<DialogueType, List<List<string>>> dtStringDict;
+    Dictionary<DialogueType, List<string>> dtStringDict;
 
     /// <summary>
     /// Start is called on the frame when a script is enabled just before
@@ -42,17 +42,17 @@ public class SceneManager : MonoBehaviour
     /// </summary>
     void Start()
     {
-        dtStringDict = new Dictionary<DialogueType, List<List<string>>>();
-        dtStringDict.Add(DialogueType.Preemptive, new List<List<string>>() { preemptiveList.GetList() });
-        dtStringDict.Add(DialogueType.Squashed, new List<List<string>>() { squashedList.GetList() });
-        dtStringDict.Add(DialogueType.Drained, new List<List<string>>() { drainedList.GetList() });
+        dtStringDict = new Dictionary<DialogueType, List<string>>();
+        dtStringDict.Add(DialogueType.Preemptive, preemptiveList.GetList() );
+        dtStringDict.Add(DialogueType.Squashed, squashedList.GetList() );
+        dtStringDict.Add(DialogueType.Drained, drainedList.GetList() );
     }
 
     public void TriggerScene(DialogueType dt)
     {
-        // int dictIndex = UnityEngine.Random.Range(0, dtStringDict[dt].Count);
-        // // string grabbedSentence = dtStringDict[dt][dictIndex];
-        // StartCoroutine(PanelAction(grabbedSentence));
+        int dictIndex = UnityEngine.Random.Range(0, dtStringDict[dt].Count);
+        string grabbedSentence = dtStringDict[dt][dictIndex];
+        StartCoroutine(PanelAction(grabbedSentence));
     }
 
     private IEnumerator PanelAction(string sentenceToDisplay)

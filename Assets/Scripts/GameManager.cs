@@ -56,7 +56,7 @@ public class GameManager : MonoBehaviour
 
     float padding = 1f;
 
-    private Vector2 RandomSpawnLocation()
+    private Vector3 RandomSpawnLocation()
     {
         Camera cam = Camera.main;
 
@@ -67,7 +67,7 @@ public class GameManager : MonoBehaviour
 
         float padding = 1f;
 
-        Vector2 spawnPosition;
+        Vector3 spawnPosition;
 
         int side = UnityEngine.Random.Range(0, 4);
 
@@ -101,6 +101,12 @@ public class GameManager : MonoBehaviour
                 );
                 break;
         }
+
+        if(spawnPosition.y < 0)
+        {
+            spawnPosition.z = -1;
+        }
+        else{ spawnPosition.z = 1; }
         
         return spawnPosition;
     }

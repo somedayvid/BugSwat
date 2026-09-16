@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d94de417323ee7a4488f75516b0a5e94, type: 3}
   m_Name: Squashed
   m_EditorClassIdentifier: Assembly-CSharp::DialogueContainer
-  dialogue: []
+  dialogue:
+  - GREAT JOB
