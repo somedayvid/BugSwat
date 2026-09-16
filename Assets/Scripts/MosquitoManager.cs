@@ -15,7 +15,7 @@ public class MosquitoManager : MonoBehaviour
     /// <summary>
     /// Spawns a mosquito at a random position within the space of the screen.
     /// </summary>
-    public void SpawnMosquito(Vector2 spawnPos)
+    public void SpawnMosquito(Vector3 spawnPos)
     {
         GameObject mos;
         if(deadMosParent.childCount > 0)
