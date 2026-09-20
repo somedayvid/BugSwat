@@ -22,11 +22,20 @@ public class MosquitoManager : MonoBehaviour
         {
             mos = deadMosParent.GetChild(0).gameObject;
             mos.transform.SetParent(liveMosParent);
+            
         }
         else
         {
-            mos = Instantiate(mosquitoPrefab, liveMosParent, false);
-            MosquitoMovement mm = mos.GetComponentInChildren<MosquitoMovement>();
+            if(spawnPos.z == 0)
+            {
+                mos = Instantiate(mosquitoPrefab, spawnPos, Quaternion.Euler(new Vector3(0,180,0)),liveMosParent);
+            }
+            else
+            {
+                mos = Instantiate(mosquitoPrefab, spawnPos, Quaternion.identity,liveMosParent);
+            }
+
+           MosquitoMovement mm = mos.GetComponentInChildren<MosquitoMovement>();
             mm.OnSquashed.AddListener(Squashed);
             mm.OnDrained.AddListener(InvokeMosquitoEvent);
         }
@@ -58,4 +67,5 @@ public class MosquitoManager : MonoBehaviour
     {
         TriggerDialogue.Invoke(state, mosObj);
     }
+    
 }

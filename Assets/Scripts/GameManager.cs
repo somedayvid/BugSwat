@@ -102,11 +102,10 @@ public class GameManager : MonoBehaviour
                 break;
         }
 
-        if(spawnPosition.y < 0)
+        if(spawnPosition.x < 0)
         {
             spawnPosition.z = -1;
         }
-        else{ spawnPosition.z = 1; }
         
         return spawnPosition;
     }
