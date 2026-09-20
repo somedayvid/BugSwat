@@ -44,12 +44,12 @@ public class SceneManager : MonoBehaviour
     {
         dtStringDict = new Dictionary<DialogueType, List<string>>();
         dtStringDict.Add(DialogueType.Preemptive, preemptiveList.GetList() );
-        dtStringDict.Add(DialogueType.Squashed, squashedList.GetList() );
         dtStringDict.Add(DialogueType.Drained, drainedList.GetList() );
     }
 
     public void TriggerScene(DialogueType dt)
     {
+        if(dt == DialogueType.Squashed) { return; }
         int dictIndex = UnityEngine.Random.Range(0, dtStringDict[dt].Count);
         string grabbedSentence = dtStringDict[dt][dictIndex];
         StartCoroutine(PanelAction(grabbedSentence));
