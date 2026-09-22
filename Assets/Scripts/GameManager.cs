@@ -56,7 +56,7 @@ public class GameManager : MonoBehaviour
 
     float padding = 1f;
 
-    private Vector3 RandomSpawnLocation()
+    private Vector2 RandomSpawnLocation()
     {
         Camera cam = Camera.main;
 
@@ -101,11 +101,6 @@ public class GameManager : MonoBehaviour
                 );
                 break;
         }
-
-        if(spawnPosition.x < 0)
-        {
-            spawnPosition.z = -1;
-        }
         
         return spawnPosition;
     }
@@ -126,9 +121,9 @@ public class GameManager : MonoBehaviour
         DialogueType dt = DialogueType.Default;
         switch (ms)
         {
-            case MosquitoStates.Attract:
-            case MosquitoStates.Scout:
-            case MosquitoStates.SeekSpot:
+            case MosquitoStates.FlyBy:
+            case MosquitoStates.ZigZag:
+            case MosquitoStates.Orbiting:
                 dt = DialogueType.Preemptive;
             break;
             case MosquitoStates.Suck:

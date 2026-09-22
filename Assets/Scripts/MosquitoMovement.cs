@@ -1,13 +1,16 @@
 using System;
 using System.Collections;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.Events;
 
 public enum MosquitoStates{
-    Attract,
-    Scout,
-    SeekSpot,
+    Start,
+    FlyBy,//dives towards the target and flies back to check if it is worth pursuing
+    ZigZag,//zigzags off and on to stay on track and hone in on the source
+    //after flyby ends the fly will make sure that its chaser is on the body and then fly towards it, then it will sort of choose a direction to 
+    //go in in order to zigzag up or down. if it looks and there isn't body in that direction then it will just stop and go to next state
+    //the mosquito slows donw here and also goes back and forth in a tighter area, the jitter is also reduced.
+    Orbiting, //flies around the target at a steady pace and closes in 
     Suck,
     Draining
 }
@@ -23,7 +26,7 @@ public class MosquitoMovement : MonoBehaviour
     private Rigidbody2D chaserRB;
     private ChaserSignal cs;
 
-
+    private bool OnBody = false;
     private Vector3 movementVect;
     private float speed = 1f;
     private float seekLowerRange = 1.0f;
@@ -33,20 +36,28 @@ public class MosquitoMovement : MonoBehaviour
     private float timeToFull = 3.0f;
     private float timeSucked = 0.0f;
     private float timesToFlipScout;
+    //the number of times that the fly has to make contact with the body in FlyBy state in order to proceed to the ZigZag state 
+    private int contactTimes;
+    public int base_flyByContactTimes = 3;
+    public int base_zigZagContactTimes = 5;
 
     private MosquitoStates currentMS;
+
+    private Quaternion[] leftRightArray;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        currentMS = MosquitoStates.Attract;
+        leftRightArray = new Quaternion[2] { Quaternion.Euler(0,0,0), Quaternion.Euler(0,180,0) };
+
+        currentMS = MosquitoStates.Start;
         chaserRB = chaser.GetComponent<Rigidbody2D>();
         cs = chaser.gameObject.GetComponent<ChaserSignal>();
 
         timesToFlipScout = UnityEngine.Random.Range(5, 12);
-
         cs.InBody.AddListener(IsChaserOnBody);
-        StartCoroutine(SeekNewPosition());
+        OnStateSwitch();
+        StartCoroutine("FSMAction");
     }
 
     // Update is called once per frame
@@ -60,70 +71,32 @@ public class MosquitoMovement : MonoBehaviour
     public Vector2 curChaserPos;
     public float previousDistance = float.MaxValue;
     private bool scoutFlipper = false;
+    
+    //set this randomly?
+    private float[] inOutTime = new float[2] {1.3f, 1.0f};
+    private int inOutSwitch = -1;
 
-    private IEnumerator SeekNewPosition()
+    private void OnStateSwitch()
     {
+        currentMS++;
         switch (currentMS)
         {
-            case MosquitoStates.Attract:
-                curChaserPos = RecursiveCloserPosition();
+            case MosquitoStates.FlyBy:
+                contactTimes = UnityEngine.Random.Range(base_flyByContactTimes, base_flyByContactTimes + 3);
+                curChaserPos = UnityEngine.Random.insideUnitCircle;
+                chaserRB.MovePosition(curChaserPos);
             break;
-            case MosquitoStates.Scout:
-                // curChaserPos = RecursiveCloserPosition(ScoutConditional);
-                scoutFlipper = !scoutFlipper;
-            break;
-            case MosquitoStates.SeekSpot:
-                maxRadius -= 0.5f;
-                curChaserPos = RecursiveCloserPosition();
-                if(maxRadius <= 0.5f && OnBody)
-                {
-                    currentMS = MosquitoStates.Suck;
-                }
-                else if(maxRadius <= 0)
-                {
-                    maxRadius = base_maxRadius;
-                    currentMS = MosquitoStates.Attract;
-                }
-            break;
-            case MosquitoStates.Suck:
-                StopAllCoroutines();
+            case MosquitoStates.ZigZag:
+
             break;
         }
-        if(currentMS != MosquitoStates.Suck){
-            //inefficient but whatever for now
-            previousDistance = Vector2.Distance(curChaserPos, Vector2.zero);
-            waitTime = UnityEngine.Random.Range(seekLowerRange, seekUpperRange);
-            yield return new WaitForSeconds(waitTime);
-            StartCoroutine(SeekNewPosition());
-        }
-    }
-
-    private bool OnBody = false;
-
-    private void IsChaserOnBody(bool onBody)
-    {
-        OnBody = onBody;
-    }
-
-    private Vector2 RecursiveCloserPosition()
-    {
-        for(int i = 0; i < 20; i++)
-        {
-            Vector2 newPos = new Vector2(transform.position.x, transform.position.y) + UnityEngine.Random.insideUnitCircle * maxRadius;
-            if(Vector2.Distance(newPos, Vector2.zero) < previousDistance)
-            {
-                return newPos;
-            }
-        }
-        return transform.position;
     }
 
     private void FSM()
     {
         switch (currentMS)
         {
-            case MosquitoStates.Attract:
-                chaserRB.MovePosition(curChaserPos);
+            case MosquitoStates.FlyBy:
                 Vector2 linVel = chaser.position - transform.position; 
                 linVel.Normalize();
                 float noise = Mathf.PerlinNoise(Time.time * 2f, 30f);
@@ -132,34 +105,12 @@ public class MosquitoMovement : MonoBehaviour
                 Vector2 jitteredDirection = Quaternion.Euler(0f, 0f, angle) * linVel;
 
                 rb.linearVelocity = jitteredDirection * speed/waitTime;
+                
             break;
-            case MosquitoStates.Scout:
-                // chaserRB.MovePosition(curChaserPos);
-                // linVel = chaser.position - transform.position; 
-                // rb.linearVelocity = linVel.normalized * speed;
-
-                // if (OnBody != scoutFlipper && OnBody)
-                // {
-                //     chaserRB.linearVelocity 
-                // }
-                // else
-                // {
-                    
-                // }
-                // chaserRB.linearVelocity = chaser.position.normalized * speed;
-
-                // if (!OnBody){
-                //     chaserRB.linearVelocity *= -1;
-                // }
-
-                // //instead of 
-                // if(timesToFlipScout <= 0)
-                // {
-                //     currentMS = MosquitoStates.SeekSpot;
-                // }
+            case MosquitoStates.ZigZag:
 
             break;
-            case MosquitoStates.SeekSpot:
+            case MosquitoStates.Orbiting:
                 chaserRB.MovePosition(curChaserPos);
                 linVel = chaser.position - transform.position; 
                 rb.linearVelocity = linVel.normalized * speed;
@@ -181,20 +132,78 @@ public class MosquitoMovement : MonoBehaviour
             break;
         }
     }
-    
+
+    private IEnumerator FSMAction()
+    {
+        switch (currentMS)
+        {
+            case MosquitoStates.FlyBy:
+                switch (inOutSwitch)
+                {
+                    case -1: 
+                    case 1:
+                        inOutSwitch = 0;
+                    break;
+                    case 0:
+                        inOutSwitch = 1;
+                    break;
+                }
+                //we will also randomzie the angle a little bit so that it doesn't end up in the exact same position every single time
+                float rangeNum = 0.125f;
+                Vector2 randomizer = new Vector2(UnityEngine.Random.Range(-rangeNum, rangeNum + 0.001f), UnityEngine.Random.Range(-rangeNum, rangeNum + 0.001f));
+                curChaserPos = -((Vector2)transform.position + curChaserPos + randomizer);
+                chaserRB.MovePosition(curChaserPos);
+                waitTime = inOutTime[inOutSwitch]; 
+            break;
+            case MosquitoStates.ZigZag:
+                scoutFlipper = !scoutFlipper;
+            break;
+            case MosquitoStates.Orbiting:
+              
+            break;
+            case MosquitoStates.Suck:
+                StopAllCoroutines();
+            break;
+        }
+        yield return new WaitForSeconds(waitTime);
+        // if(currentMS != MosquitoStates.Suck){
+        //     //inefficient but whatever for now
+        //     previousDistance = Vector2.Distance(curChaserPos, Vector2.zero);
+        //     waitTime = UnityEngine.Random.Range(seekLowerRange, seekUpperRange);
+        //     yield return new WaitForSeconds(waitTime);
+        StartCoroutine("FSMAction");
+        //}
+        RotateDirectionFacing(curChaserPos);
+    }
+
+    private void RotateDirectionFacing(Vector2 newLocation)
+    {
+        if(transform.position.x > newLocation.x){ transform.rotation = leftRightArray[0]; }
+        else { transform.rotation = leftRightArray[1]; }
+    }
+
+    private void IsChaserOnBody(bool onBody)
+    {
+        OnBody = onBody;
+    }
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        // if(currentMS == MosquitoStates.Scout){
-        //     timesToFlipScout--;
-        // }
-        // else { currentMS = MosquitoStates.Scout; }
-        currentMS = MosquitoStates.SeekSpot;
+        switch (currentMS)
+        {
+            case MosquitoStates.FlyBy:
+                contactTimes--;
+                if(contactTimes <= 0)
+                {
+                    OnStateSwitch();
+                }
+            break;
+        }
     }
 
     void OnTriggerExit2D(Collider2D collision)
     {
-        if(currentMS == MosquitoStates.Scout){
+        if(currentMS == MosquitoStates.ZigZag){
             timesToFlipScout--;
         }
     }
@@ -205,9 +214,9 @@ public class MosquitoMovement : MonoBehaviour
         OnSquashed.Invoke(currentMS, gameObject.transform.parent.gameObject);
     }
 
-    //we should look to a random point within the mosquito's range and then ahve it seek to it, but then have it recalculate the position it wants to get to after a random
-    //amount of time. Also it should move very erractically so it's like jittering the entire time that it's flying around and stuff. The moment taht the mosquito detects a
-    //position taht is within the player we should have it seek it, then narrow their search radius, then it will fly around on the surface, making sure that it's colliding 
-    //with the body object the entire time before settling down adn sucking after some time.
-    //
+    void OnDrawGizmosSelected() {
+        Gizmos.color = Color.darkRed;
+        Gizmos.DrawWireSphere(transform.position, maxRadius);
+
+    }
 }

@@ -15,7 +15,7 @@ public class MosquitoManager : MonoBehaviour
     /// <summary>
     /// Spawns a mosquito at a random position within the space of the screen.
     /// </summary>
-    public void SpawnMosquito(Vector3 spawnPos)
+    public void SpawnMosquito(Vector2 spawnPos)
     {
         GameObject mos;
         if(deadMosParent.childCount > 0)
@@ -26,16 +26,8 @@ public class MosquitoManager : MonoBehaviour
         }
         else
         {
-            if(spawnPos.z == 0)
-            {
-                mos = Instantiate(mosquitoPrefab, spawnPos, Quaternion.Euler(new Vector3(0,180,0)),liveMosParent);
-            }
-            else
-            {
-                mos = Instantiate(mosquitoPrefab, spawnPos, Quaternion.identity,liveMosParent);
-            }
-
-           MosquitoMovement mm = mos.GetComponentInChildren<MosquitoMovement>();
+            mos = Instantiate(mosquitoPrefab, spawnPos, Quaternion.identity,liveMosParent);
+            MosquitoMovement mm = mos.GetComponentInChildren<MosquitoMovement>();
             mm.OnSquashed.AddListener(Squashed);
             mm.OnDrained.AddListener(InvokeMosquitoEvent);
         }
