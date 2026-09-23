@@ -122,8 +122,7 @@ public class GameManager : MonoBehaviour
         switch (ms)
         {
             case MosquitoStates.FlyBy:
-            case MosquitoStates.ZigZag:
-            case MosquitoStates.Orbiting:
+            case MosquitoStates.Orbit:
                 dt = DialogueType.Preemptive;
             break;
             case MosquitoStates.Suck:

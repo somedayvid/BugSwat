@@ -17,4 +17,10 @@ public class ChaserSignal : MonoBehaviour
         overlappingBody = false;
         InBody.Invoke(overlappingBody);
     }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.aliceBlue;
+        Gizmos.DrawWireSphere(transform.position, 0.25f);
+    }
 }
