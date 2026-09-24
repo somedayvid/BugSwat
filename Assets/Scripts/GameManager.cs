@@ -16,10 +16,11 @@ public enum DialogueType
     }
 public class GameManager : MonoBehaviour
 {
-    public MosquitoManager mm;
-    public SceneManager sm;
-    public LetterBoxingManager lbm;
-    public HeadManager hm;
+    public MosquitoManager mosquitoManager;
+    public SceneManager sceneManager;
+    public LetterBoxingManager letterBoxingManager;
+    public HeadManager headManager;
+    public SoundManager soundManager;
     private Dictionary<DialogueType, int[]> dialogueTypeThreshholds;
     public bool canClick = true;
 
@@ -32,25 +33,25 @@ public class GameManager : MonoBehaviour
         {
             dialogueTypeThreshholds.Add(dt, new int[2] {0, 1});
         }
-        mm.TriggerDialogue.AddListener(EvaluateTrigger);
+        mosquitoManager.TriggerDialogue.AddListener(EvaluateTrigger);
 
         canClick = true;
 
         StartCoroutine("SpawnTimer");
 
-        hm.ActivateHead();
+        headManager.ActivateHead();
 
-        sm.PanelSwitch.AddListener(OnPanel);
+        sceneManager.PanelSwitch.AddListener(OnPanel);
     }
 
-    /// <summary>
+    /// <sumosquitoManagerary>
     /// A timer whose time can change.
-    /// </summary>
+    /// </sumosquitoManagerary>
     /// <returns>new WaitForSeconds</returns>
     private IEnumerator SpawnTimer()
     {
         yield return new WaitForSeconds(timeBetweenSpawns);
-        mm.SpawnMosquito(RandomSpawnLocation());
+        mosquitoManager.SpawnMosquito(RandomSpawnLocation());
         StartCoroutine("SpawnTimer");
     }
 
@@ -110,9 +111,9 @@ public class GameManager : MonoBehaviour
         canClick = canPlayerClick;
     }
 
-    /// <summary>
+    /// <sumosquitoManagerary>
     /// 
-    /// </summary>
+    /// </sumosquitoManagerary>
     /// <param name="ms"></param>
     /// <param name="mosObj"></param>
     private void EvaluateTrigger(MosquitoStates ms, GameObject mosObj)
@@ -150,12 +151,12 @@ public class GameManager : MonoBehaviour
         //0 is the current count, 1 is the threshold
         if(typeDict[0] >= typeDict[1])
         {
-            sm.TriggerScene(dt);
-            hm.ActivateHead();
+            sceneManager.TriggerScene(dt);
+            headManager.ActivateHead();
             if(dt == DialogueType.Drained || dt == DialogueType.Preemptive)
             {
                 print("decrease!");
-                lbm.DecreaseSpace();
+                letterBoxingManager.DecreaseSpace();
             }
             typeDict[0] = 0;
             //reconsider this 2x multiplier. the idea is that the pace of the game is sped up because of the increased spawn rate right? 
@@ -164,7 +165,7 @@ public class GameManager : MonoBehaviour
             //so for the draining threshold, 2x is maybe plausible since the game gets harder as it progresses
             //but for things like the squashing and the preemptive they need to be different
             //i want to encourage the player to squash only when the mosquitos are already sucking and only then
-            //whereas if they are preemptively squashed the letterboxign gets smaller too, so maybe the preemptive ones have a set amount of 3
+            //whereas if they are preemptively squashed the letterboxign gets sceneManageraller too, so maybe the preemptive ones have a set amount of 3
             //the draining can multiply by 2
             //and then the squash can maybe be a random range that is unpredictable but it will not increase by large amounts
             //since preemptively squashing makes the letterbox tighter it also means that the game is made more difficult because the draining
@@ -175,5 +176,10 @@ public class GameManager : MonoBehaviour
             typeDict[1] *= 2;
             //then we have to do somethign with it we have to trigger the scene which also prevents player ability to play!!!
         }
+    }
+
+    public void PlaySound(string s)
+    {
+        soundManager.Play(s);
     }
 }

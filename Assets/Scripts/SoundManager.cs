@@ -1,17 +1,21 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class SoundManager : MonoBehaviour
 {
     public AudioSource mainBGM;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public AudioSource splatSource;
+    private Dictionary<string, AudioClip> nameSoundDict;
+    public AudioClip splat;
+
     void Start()
     {
-        
+        nameSoundDict = new Dictionary<string, AudioClip>();
+        nameSoundDict.Add("Splat", splat);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void Play(string soundName)
     {
-        
+        splatSource.PlayOneShot(nameSoundDict[soundName]);
     }
 }

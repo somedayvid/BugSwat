@@ -47,6 +47,7 @@ public class MosquitoManager : MonoBehaviour
             mosObj.SetActive(false);
             mosObj.transform.SetParent(deadMosParent);
             InvokeMosquitoEvent(state, mosObj);
+            gm.PlaySound("Splat");
         }
     }
 
