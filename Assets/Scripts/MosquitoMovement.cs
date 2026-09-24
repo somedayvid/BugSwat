@@ -122,12 +122,16 @@ public class MosquitoMovement : MonoBehaviour
                 {
                     StartCoroutine(GiveTimeToSuck(Vector2.Distance(transform.position, curChaserPos)/speed));
                 }
-            break;
+                else
+                { 
+                    currentMS = MosquitoStates.Suck;
+                    StartCoroutine("FSMAction");
+                }
+            yield break;
             case MosquitoStates.Suck:
-                anim.SetBool("landed", true);
-                anim.SetTrigger("IsLanded");
-                StopAllCoroutines();
-            break;
+                anim.SetBool("Landed", true);
+                print("THIS SHOUDL CHANGE THE FUCKING ANIMTAION");
+            yield break;
         }
 
         waitTime = Random.Range(base_waitTime, base_waitTime + range_waitTime);
@@ -141,6 +145,8 @@ public class MosquitoMovement : MonoBehaviour
     {
         yield return new WaitForSeconds(time);
         currentMS = MosquitoStates.Suck;
+        StartCoroutine("FSMAction");
+        print("I am ENTERING SUCK");
     }
 
     private Vector2 RecursiveCloserPosition()
@@ -174,6 +180,7 @@ public class MosquitoMovement : MonoBehaviour
 
     void OnMouseDown()
     {
+        anim.SetBool("Landed", false);
         OnSquashed.Invoke(currentMS, gameObject.transform.parent.gameObject);
     }
 }
