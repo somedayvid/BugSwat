@@ -455,6 +455,37 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4036502600541115721, guid: 92781cc3429b096408b10f9c91e57797, type: 3}
   m_PrefabInstance: {fileID: 1755340326}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &140120890
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 140120891}
+  m_Layer: 0
+  m_Name: LeftOverContainer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &140120891
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 140120890}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.56809, y: -0.36346, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &140291011
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2882,7 +2913,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: f4105203eab6541e1b36cd8cda8c5486, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.208
+  m_Volume: 0.121
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -3526,6 +3557,7 @@ MonoBehaviour:
   letterBoxingManager: {fileID: 1157305155}
   headManager: {fileID: 1048111339}
   soundManager: {fileID: 1083739447}
+  leftOversContainer: {fileID: 140120891}
   canClick: 0
 --- !u!114 &1157305152
 MonoBehaviour:
@@ -3562,14 +3594,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   panel: {fileID: 125408385}
-  txt: {fileID: 0}
   lm: {fileID: 1157305156}
-  preempt_filepath: 
-  squashed_filepath: 
-  drained_filepath: 
-  sceneTime: 1.5
+  sceneTime: 2
   preemptiveList: {fileID: 11400000, guid: cfc01dd1b4cc99d4d8f0e35d124d578c, type: 2}
-  squashedList: {fileID: 11400000, guid: 0537e413fff79d447a294a192da0f68a, type: 2}
   drainedList: {fileID: 11400000, guid: 21cf46f93d5ae27438d1611a8baadecf, type: 2}
 --- !u!4 &1157305154
 Transform:
@@ -6745,3 +6772,4 @@ SceneRoots:
   - {fileID: 1319748828}
   - {fileID: 656750896}
   - {fileID: 1083739446}
+  - {fileID: 140120891}

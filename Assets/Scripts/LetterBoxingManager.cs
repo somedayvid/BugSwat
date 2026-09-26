@@ -6,7 +6,7 @@ using UnityEngine.UI;
 public class LetterBoxingManager : MonoBehaviour
 {
 
-    float widthScaleLimit = 0.27f;
+    float widthScaleLimit = 0.3f;
     float heightScaleLimit = 0.56f;
 
     float maxScale = 1.16f;
