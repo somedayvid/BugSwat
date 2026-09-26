@@ -15,16 +15,20 @@ public enum MosquitoStates{
 public class MosquitoMovement : MonoBehaviour
 {
     [HideInInspector]
-    public UnityEvent<MosquitoStates, GameObject> OnSquashed;
+    public UnityEvent<MosquitoMovement, GameObject, GameObject, GameObject> OnSquashed;
     [HideInInspector]
     public UnityEvent<MosquitoStates, GameObject> OnDrained;
-    
+    public Animator markAnim;
+
     [Header("Drag in!")]
     public Rigidbody2D rb;
     public Transform chaser;
-    public Animator anim;
+    public Animator mosquitoAnim;
+    public AudioSource audio;
+    public GameObject splat;
     private Rigidbody2D chaserRB;
     private ChaserSignal cs;
+    // private Vector2
 
     private Vector2 curChaserPos;
 
@@ -48,23 +52,37 @@ public class MosquitoMovement : MonoBehaviour
     private float timeSucked = 0.0f;
     private float timeToFull;
 
-    private MosquitoStates currentMS;
+    public MosquitoStates currentMS;
 
     private Quaternion[] leftRightArray;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        leftRightArray = new Quaternion[2] { Quaternion.Euler(0,0,0), Quaternion.Euler(0,180,0) };
-
-        speed = Random.Range(base_speed, base_speed + range_speed);
-        timeToFull = Random.Range(base_timeToFull, base_timeToFull + range_timeToFull);
-
-        currentMS = MosquitoStates.FlyBy;
         chaserRB = chaser.GetComponent<Rigidbody2D>();
         cs = chaser.gameObject.GetComponent<ChaserSignal>();
 
         cs.InBody.AddListener(IsChaserOnBody);
+        Init();
+    }
+
+    public void Init()
+    {
+        markAnim.SetBool("Drained", false);
+        markAnim.transform.rotation = Random.rotationUniform;
+        markAnim.gameObject.SetActive(false);
+        
+        splat.transform.rotation = Random.rotationUniform;
+        splat.SetActive(false);
+
+        leftRightArray = new Quaternion[2] { Quaternion.Euler(0,0,0), Quaternion.Euler(0,180,0) };
+
+        speed = Random.Range(base_speed, base_speed + range_speed);
+        timeToFull = Random.Range(base_timeToFull, base_timeToFull + range_timeToFull);
+        audio.pitch = Random.Range(0.75f, 1.75f);
+
+        currentMS = MosquitoStates.FlyBy;
+
         StartCoroutine("FSMAction");
     }
 
@@ -80,7 +98,7 @@ public class MosquitoMovement : MonoBehaviour
         {
             case MosquitoStates.FlyBy:
             case MosquitoStates.Orbit:
-                Vector2 linVel = chaser.position - transform.position; 
+                Vector2 linVel = chaser.position - transform.position;
                 linVel.Normalize();
                 float noise = Mathf.PerlinNoise(Time.time * 2f, 30f);
                 float angle = (noise - 0.5f) * 2f * 90f;
@@ -96,6 +114,7 @@ public class MosquitoMovement : MonoBehaviour
                 timeSucked += Time.deltaTime;
                 if(timeSucked >= timeToFull)
                 {
+                    markAnim.SetTrigger("Drained");
                     timeSucked = 0.0f;
                     //a null gameobject differentiates whether a bug is alive or not for the GameManager's event triggers
                     OnDrained.Invoke(MosquitoStates.Draining, null);
@@ -118,19 +137,20 @@ public class MosquitoMovement : MonoBehaviour
             break;
             case MosquitoStates.Orbit:
                 chaserRB.MovePosition(curChaserPos);
-                if(Vector2.Distance(transform.position, curChaserPos) < 0.25f)
+                if(Vector2.Distance(transform.position, curChaserPos) > 0.25f)
                 {
-                    StartCoroutine(GiveTimeToSuck(Vector2.Distance(transform.position, curChaserPos)/speed));
+                    StartCoroutine(GiveTimeToSuck(Vector2.Distance(transform.position, curChaserPos)/speed + 1.0f));
                 }
                 else
-                { 
+                {
                     currentMS = MosquitoStates.Suck;
                     StartCoroutine("FSMAction");
                 }
             yield break;
             case MosquitoStates.Suck:
-                anim.SetBool("Landed", true);
-                print("THIS SHOUDL CHANGE THE FUCKING ANIMTAION");
+                mosquitoAnim.SetBool("Landed", true);
+                markAnim.gameObject.SetActive(true);
+                print("Im suckin it");
             yield break;
         }
 
@@ -146,7 +166,6 @@ public class MosquitoMovement : MonoBehaviour
         yield return new WaitForSeconds(time);
         currentMS = MosquitoStates.Suck;
         StartCoroutine("FSMAction");
-        print("I am ENTERING SUCK");
     }
 
     private Vector2 RecursiveCloserPosition()
@@ -180,7 +199,6 @@ public class MosquitoMovement : MonoBehaviour
 
     void OnMouseDown()
     {
-        anim.SetBool("Landed", false);
-        OnSquashed.Invoke(currentMS, gameObject.transform.parent.gameObject);
+        OnSquashed.Invoke(this, gameObject, markAnim.gameObject, splat);
     }
 }
