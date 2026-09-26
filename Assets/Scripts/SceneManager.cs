@@ -5,6 +5,7 @@ using TMPro;
 using System.Collections;
 using UnityEngine.Events;
 using JetBrains.Annotations;
+using UnityEngine.UI;
 
 //I want to prevent repeating dialogue but also if the game does somehow go on too long
 //because some person wants to continue squashing mosquitos over and over again.
@@ -22,16 +23,11 @@ public class SceneManager : MonoBehaviour
     [HideInInspector]
     public UnityEvent<bool> PanelSwitch;
     public GameObject panel;
-    public TextMeshProUGUI txt;
     public LetterManager lm;
 
-    public string preempt_filepath;
-    public string squashed_filepath;
-    public string drained_filepath;
     public float sceneTime = 1.5f;
 
     public DialogueContainer preemptiveList;
-    public DialogueContainer squashedList;
     public DialogueContainer drainedList;
 
     Dictionary<DialogueType, List<string>> dtStringDict;
@@ -64,5 +60,15 @@ public class SceneManager : MonoBehaviour
         lm.StopAnimation();
         PanelSwitch.Invoke(true);
         panel.SetActive(false);
+    }
+
+    public IEnumerator Credits()
+    {
+        lm.StopAnimation();
+        panel.GetComponent<Image>().color = Color.black;
+        panel.SetActive(true);
+        lm.UpdateLetters("THANK YOU FOR PLAYING");
+        yield return new WaitForSeconds(10.0f);
+        lm.UpdateLetters("GAME MADE POSSIBLE BY DIVI AND DAY");
     }
 }

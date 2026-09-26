@@ -18,4 +18,9 @@ public class SoundManager : MonoBehaviour
     {
         splatSource.PlayOneShot(nameSoundDict[soundName]);
     }
+
+    public void StopMusic()
+    {
+        mainBGM.Stop();
+    }
 }

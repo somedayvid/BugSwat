@@ -21,17 +21,19 @@ public class GameManager : MonoBehaviour
     public LetterBoxingManager letterBoxingManager;
     public HeadManager headManager;
     public SoundManager soundManager;
-    private Dictionary<DialogueType, int[]> dialogueTypeThreshholds;
+    public Transform leftOversContainer;
+    private Dictionary<DialogueType, int> dialogueTypeThreshholds;
     public bool canClick = true;
 
-    private float timeBetweenSpawns = 5.0f;
+    private float base_timeBetweenSpawns = 5.0f;
+    private float timeBetweenSpawns;
 
     void Start()
     {
-        dialogueTypeThreshholds = new Dictionary<DialogueType, int[]>();
+        dialogueTypeThreshholds = new Dictionary<DialogueType, int>();
         foreach(DialogueType dt in Enum.GetValues(typeof(DialogueType)))
         {
-            dialogueTypeThreshholds.Add(dt, new int[2] {0, 1});
+            dialogueTypeThreshholds.Add(dt, 0);
         }
         mosquitoManager.TriggerDialogue.AddListener(EvaluateTrigger);
 
@@ -50,12 +52,12 @@ public class GameManager : MonoBehaviour
     /// <returns>new WaitForSeconds</returns>
     private IEnumerator SpawnTimer()
     {
+        timeBetweenSpawns = base_timeBetweenSpawns - leftOversContainer.childCount * 0.1f;
+        if(timeBetweenSpawns <= 1.0f){ timeBetweenSpawns = 1.0f; }
         yield return new WaitForSeconds(timeBetweenSpawns);
         mosquitoManager.SpawnMosquito(RandomSpawnLocation());
         StartCoroutine("SpawnTimer");
     }
-
-    float padding = 1f;
 
     private Vector2 RandomSpawnLocation()
     {
@@ -111,13 +113,9 @@ public class GameManager : MonoBehaviour
         canClick = canPlayerClick;
     }
 
-    /// <sumosquitoManagerary>
-    /// 
-    /// </sumosquitoManagerary>
-    /// <param name="ms"></param>
-    /// <param name="mosObj"></param>
     private void EvaluateTrigger(MosquitoStates ms, GameObject mosObj)
     {
+        if(stop) { return; }
         //finds out which category of dialogue it should tick up
         DialogueType dt = DialogueType.Default;
         switch (ms)
@@ -146,36 +144,28 @@ public class GameManager : MonoBehaviour
         }
 
         //iterates the selected dialogue type
-        int[] typeDict = dialogueTypeThreshholds[dt];
-        typeDict[0]++;
-        //0 is the current count, 1 is the threshold
-        if(typeDict[0] >= typeDict[1])
+        dialogueTypeThreshholds[dt]++;
+
+        if (CheckGameOver())
         {
+            soundManager.StopMusic();
+            StartCoroutine(sceneManager.Credits());
+        }
+        else
+        {
+            //0 is the current count, 1 is the threshold
+            print(dt.ToString() + " " + dialogueTypeThreshholds[dt]);
             sceneManager.TriggerScene(dt);
             headManager.ActivateHead();
-            if(dt == DialogueType.Drained || dt == DialogueType.Preemptive)
-            {
-                print("decrease!");
-                letterBoxingManager.DecreaseSpace();
-            }
-            typeDict[0] = 0;
-            //reconsider this 2x multiplier. the idea is that the pace of the game is sped up because of the increased spawn rate right? 
-            //then every single time that a certain number of drains is performed on the player the letterboxing gets tighter, then
-            //finally after its become too much the game ends.
-            //so for the draining threshold, 2x is maybe plausible since the game gets harder as it progresses
-            //but for things like the squashing and the preemptive they need to be different
-            //i want to encourage the player to squash only when the mosquitos are already sucking and only then
-            //whereas if they are preemptively squashed the letterboxign gets sceneManageraller too, so maybe the preemptive ones have a set amount of 3
-            //the draining can multiply by 2
-            //and then the squash can maybe be a random range that is unpredictable but it will not increase by large amounts
-            //since preemptively squashing makes the letterbox tighter it also means that the game is made more difficult because the draining
-            //itself is allowed to trigger less times to trigger a loss
-            //also i should track what causes the loss, actually no wait, draining always causes the loss.
-            //nevermind my previous point is moot, once draining passes the final threshold the game ends, it does not depend on teh letterboxd
-            //the letterboxd just makes it more diffiuclt to predict and also more claustraphobi
-            typeDict[1] *= 2;
-            //then we have to do somethign with it we have to trigger the scene which also prevents player ability to play!!!
+            letterBoxingManager.DecreaseSpace();
         }
+    }
+    public bool stop = false;
+
+    private bool CheckGameOver()
+    {
+        if(dialogueTypeThreshholds[DialogueType.Drained] >= 1){ stop = true; return true; }
+        else { return false; }
     }
 
     public void PlaySound(string s)
