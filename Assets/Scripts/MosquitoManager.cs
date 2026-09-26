@@ -22,7 +22,9 @@ public class MosquitoManager : MonoBehaviour
         {
             mos = deadMosParent.GetChild(0).gameObject;
             mos.transform.SetParent(liveMosParent);
-            
+            MosquitoMovement mm = mos.GetComponentInChildren<MosquitoMovement>();
+            mos.SetActive(true);
+            mm.Init();
         }
         else
         {
@@ -33,7 +35,6 @@ public class MosquitoManager : MonoBehaviour
         }
 
         mos.transform.position = spawnPos;
-        mos.SetActive(true);
     }
 
     /// <summary>
@@ -41,13 +42,30 @@ public class MosquitoManager : MonoBehaviour
     /// </summary>
     /// <param name="state">The current state that the mosquito is in when it triggers an event or an event is triggered against it</param>
     /// <param name="mosObj">The mosquito's gameobject</param>
-    private void Squashed(MosquitoStates state, GameObject mosObj)
+    private void Squashed(MosquitoMovement mm, GameObject mosObj, GameObject mark, GameObject bloodSplat)
     {
         if(gm.canClick){
-            mosObj.SetActive(false);
-            mosObj.transform.SetParent(deadMosParent);
-            InvokeMosquitoEvent(state, mosObj);
+            mm.mosquitoAnim.SetBool("Landed", false);
+            mm.splat.SetActive(true);
+            mm.StopAllCoroutines();
+
+            GameObject parent = mosObj.transform.parent.gameObject;
+            
+            GameObject tempMark = Instantiate(mark);
+            tempMark.name = "Mark";
+            tempMark.transform.SetParent(mosObj.transform);
+            mm.markAnim = tempMark.GetComponent<Animator>();
+
+            Transform movedMark = mosObj.transform.Find("Mark");
+            movedMark.gameObject.SetActive(true);
+            movedMark.SetParent(gm.leftOversContainer);
+
+            Instantiate(bloodSplat, gm.leftOversContainer, true);
+            InvokeMosquitoEvent(mm.currentMS, mosObj);
             gm.PlaySound("Splat");
+
+            parent.SetActive(false);
+            parent.transform.SetParent(deadMosParent);
         }
     }
 
@@ -58,6 +76,7 @@ public class MosquitoManager : MonoBehaviour
     /// <param name="mosObj">The mosquito's gameobject</param>
     private void InvokeMosquitoEvent(MosquitoStates state, GameObject mosObj = null)
     {
+        if(gm.stop){return;}
         TriggerDialogue.Invoke(state, mosObj);
     }
     
