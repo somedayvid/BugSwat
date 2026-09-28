@@ -6,6 +6,7 @@ using System.Collections;
 using UnityEngine.Events;
 using JetBrains.Annotations;
 using UnityEngine.UI;
+using System.Linq;
 
 //I want to prevent repeating dialogue but also if the game does somehow go on too long
 //because some person wants to continue squashing mosquitos over and over again.
@@ -25,11 +26,12 @@ public class SceneManager : MonoBehaviour
     public GameObject panel;
     public LetterManager lm;
 
-    public float sceneTime = 1.5f;
+    private float base_sceneTime = 1.5f;
 
     public DialogueContainer preemptiveList;
     public DialogueContainer drainedList;
-
+    private Vector2 preempDrainedIndex = new Vector2(-1,-1);
+    public bool gameOver = false;
     Dictionary<DialogueType, List<string>> dtStringDict;
 
     /// <summary>
@@ -39,14 +41,43 @@ public class SceneManager : MonoBehaviour
     void Start()
     {
         dtStringDict = new Dictionary<DialogueType, List<string>>();
-        dtStringDict.Add(DialogueType.Preemptive, preemptiveList.GetList() );
-        dtStringDict.Add(DialogueType.Drained, drainedList.GetList() );
+
+        dtStringDict.Add(DialogueType.Preemptive, FisherYates(preemptiveList.GetList()));
+        dtStringDict.Add(DialogueType.Drained, FisherYates(drainedList.GetList()));
+
+        StartCoroutine("Intro");
+    }
+
+    private IEnumerator Intro()
+    {
+        panel.SetActive(true);
+        lm.UpdateLetters("YOU NEVER LISTEN");
+        yield return new WaitForSeconds(3.0f);
+        lm.StopAnimation();
+        lm.UpdateLetters("WHAT ARE WE TO YOU");
+        yield return new WaitForSeconds(4.0f);
+        lm.StopAnimation();
+        lm.UpdateLetters("AT LEAST LISTEN TO US FIRST");
+        yield return new WaitForSeconds(5.0f);
+        lm.StopAnimation();
+        lm.UpdateLetters("BEFORE YOU SWAT ME AWAY");
+        yield return new WaitForSeconds(6.0f);
+        lm.StopAnimation();
+        panel.SetActive(false);
     }
 
     public void TriggerScene(DialogueType dt)
     {
-        if(dt == DialogueType.Squashed) { return; }
-        int dictIndex = UnityEngine.Random.Range(0, dtStringDict[dt].Count);
+        int dictIndex = 0;
+        switch (dt)
+        {
+            case DialogueType.Squashed: return;
+            case DialogueType.Preemptive: dictIndex = (int)++preempDrainedIndex.x; break;
+            case DialogueType.Drained: dictIndex = (int)++preempDrainedIndex.y; break;
+        }
+        if(preempDrainedIndex.x >= 20){ FisherYates(dtStringDict[DialogueType.Preemptive]); }
+        if(preempDrainedIndex.y >= 20){ gameOver = true; return; }
+        
         string grabbedSentence = dtStringDict[dt][dictIndex];
         StartCoroutine(PanelAction(grabbedSentence));
     }
@@ -56,7 +87,7 @@ public class SceneManager : MonoBehaviour
         lm.UpdateLetters(sentenceToDisplay);
         PanelSwitch.Invoke(false);
         panel.SetActive(true);
-        yield return new WaitForSeconds(sceneTime);
+        yield return new WaitForSeconds(base_sceneTime + (preempDrainedIndex.x + preempDrainedIndex.y) * 0.05f);
         lm.StopAnimation();
         PanelSwitch.Invoke(true);
         panel.SetActive(false);
@@ -68,7 +99,22 @@ public class SceneManager : MonoBehaviour
         panel.GetComponent<Image>().color = Color.black;
         panel.SetActive(true);
         lm.UpdateLetters("THANK YOU FOR PLAYING");
-        yield return new WaitForSeconds(10.0f);
+        yield return new WaitForSeconds(7.0f);
+        lm.StopAnimation();
         lm.UpdateLetters("GAME MADE POSSIBLE BY DIVI AND DAY");
+    }
+
+    private List<string> FisherYates(List<string> dia)
+    {
+        int n = dia.Count;
+        while(n > 1)
+        {
+            n--;
+            int k = UnityEngine.Random.Range(n, n + 1);
+            string temp = dia[k];
+            dia[k] = dia[n];
+            dia[n] = temp;
+        }
+        return dia;
     }
 }
