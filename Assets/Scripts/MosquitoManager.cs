@@ -50,18 +50,24 @@ public class MosquitoManager : MonoBehaviour
             mm.StopAllCoroutines();
 
             GameObject parent = mosObj.transform.parent.gameObject;
-            
-            GameObject tempMark = Instantiate(mark);
-            tempMark.name = "Mark";
-            tempMark.transform.SetParent(mosObj.transform);
-            mm.markAnim = tempMark.GetComponent<Animator>();
 
-            Transform movedMark = mosObj.transform.Find("Mark");
-            movedMark.gameObject.SetActive(true);
-            movedMark.SetParent(gm.leftOversContainer);
 
-            Instantiate(bloodSplat, gm.leftOversContainer, true);
-            InvokeMosquitoEvent(mm.currentMS, mosObj);
+            if (mm.currentMS != MosquitoStates.FlyBy || mm.currentMS != MosquitoStates.Orbit)
+            {
+                GameObject tempMark = Instantiate(mark);
+                tempMark.name = "Mark";
+                tempMark.transform.SetParent(mosObj.transform);
+                mm.markAnim = tempMark.GetComponent<Animator>();
+
+                Transform movedMark = mosObj.transform.Find("Mark");
+                movedMark.gameObject.SetActive(true);
+                movedMark.SetParent(gm.leftOversContainer);
+
+                
+                Instantiate(bloodSplat, gm.leftOversContainer, true);
+                InvokeMosquitoEvent(mm.currentMS, mosObj);
+            }
+
             gm.PlaySound("Splat");
 
             parent.SetActive(false);
@@ -79,5 +85,4 @@ public class MosquitoManager : MonoBehaviour
         if(gm.stop){return;}
         TriggerDialogue.Invoke(state, mosObj);
     }
-    
 }
