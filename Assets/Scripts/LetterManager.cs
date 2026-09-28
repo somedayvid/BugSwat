@@ -9,11 +9,11 @@ public class LetterManager : MonoBehaviour
 {
     public Texture2D letterSpriteSheet;
     public Dictionary<char, Sprite[]> charSpriteDictionary;
-
     public List<Image> letterHolder;
     public Transform sentenceParent;
+    public Transform anchorObj;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         charSpriteDictionary = new Dictionary<char, Sprite[]>();
         
@@ -28,7 +28,14 @@ public class LetterManager : MonoBehaviour
             Sprite[] tempArray = new Sprite[3];
             for(int j = 0; j < 3; j++)
             {                
-                tempArray[j] = Sprite.Create(letterSpriteSheet, new Rect(letterWidth * i, letterHeight * j, letterWidth, letterHeight), Vector2.zero);
+                tempArray[j] = Sprite.Create(
+                    letterSpriteSheet, 
+                    new Rect(
+                        letterWidth * i, 
+                        letterHeight * j, 
+                        letterWidth, 
+                        letterHeight), 
+                    Vector2.zero);
             }
 
             charSpriteDictionary.Add(alphabet[i], tempArray);
@@ -40,15 +47,13 @@ public class LetterManager : MonoBehaviour
         }
     }
 
-    public Transform anchorObj;
-
     public void UpdateLetters(string newSentence)
     {
         RectTransform rt = anchorObj.GetComponent<RectTransform>();
         rt.anchoredPosition = new Vector3(UnityEngine.Random.Range(-1500,-1500), UnityEngine.Random.Range(-900,901));
         for(int i = 0; i < newSentence.Length; i++)
         {
-            letterHolder[i].transform.position = new Vector2(anchorObj.position.x + (i * UnityEngine.Random.Range(95,100)), anchorObj.position.y);
+            letterHolder[i].transform.position = new Vector2(anchorObj.position.x + (i * UnityEngine.Random.Range(95,98)), anchorObj.position.y);
             if(newSentence[i] == ' ')
             {
                 letterHolder[i].sprite = null;
@@ -58,27 +63,26 @@ public class LetterManager : MonoBehaviour
                 letterHolder[i].sprite = charSpriteDictionary[newSentence[i]][0]; 
                 letterHolder[i].color = new Color32(255,255,255,255);
             }
-            
         }
-        StartCoroutine(NextFrame(newSentence));
-    }
 
-    private int frameCounter = 0;
-
-    private IEnumerator NextFrame(string newSentence)
-    {
         newSentence = newSentence.ToUpper();
-        frameCounter++;
-        if(frameCounter >= 3){ frameCounter = 0; }
+
         for(int i = 0; i < newSentence.Length; i++)
         {
             if(newSentence[i] != ' ')
             {
-                letterHolder[i].sprite = charSpriteDictionary[newSentence[i]][frameCounter];
+                StartCoroutine(LetterFrame(i, newSentence[i], -1));
             }
         }
-        yield return new WaitForSeconds(0.25f);
-        StartCoroutine(NextFrame(newSentence));
+    }
+
+    private IEnumerator LetterFrame(int index, char letter, int frame)
+    {
+        frame++;
+        if(frame >= 3){ frame = 0; }
+        letterHolder[index].sprite = charSpriteDictionary[letter][frame];
+        yield return new WaitForSeconds(Random.Range(0.20f, 0.31f));
+        StartCoroutine(LetterFrame(index, letter, frame));
     }
 
     public void StopAnimation()
