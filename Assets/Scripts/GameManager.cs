@@ -6,6 +6,7 @@ using System;
 using UnityEngine.SceneManagement;
 using System.Collections;
 using UnityEngine.UI;
+using System.Net.Mail;
 
 public enum DialogueType
     {
@@ -146,25 +147,30 @@ public class GameManager : MonoBehaviour
         //iterates the selected dialogue type
         dialogueTypeThreshholds[dt]++;
 
-        if (CheckGameOver())
+        if (sceneManager.gameOver || GameOverTest())
         {
+            stop = true;
             soundManager.StopMusic();
             StartCoroutine(sceneManager.Credits());
         }
         else
         {
-            //0 is the current count, 1 is the threshold
-            print(dt.ToString() + " " + dialogueTypeThreshholds[dt]);
-            sceneManager.TriggerScene(dt);
-            headManager.ActivateHead();
-            letterBoxingManager.DecreaseSpace();
+            if(dt != DialogueType.Squashed)
+            {
+                print(dt.ToString() + " " + dialogueTypeThreshholds[dt]);
+                sceneManager.TriggerScene(dt);
+                headManager.ActivateHead();
+                letterBoxingManager.DecreaseSpace();
+            }
         }
     }
     public bool stop = false;
 
-    private bool CheckGameOver()
+    public int toLose = 1;
+
+    private bool GameOverTest()
     {
-        if(dialogueTypeThreshholds[DialogueType.Drained] >= 1){ stop = true; return true; }
+        if(dialogueTypeThreshholds[DialogueType.Drained] >= toLose){ return true; }
         else { return false; }
     }
 
