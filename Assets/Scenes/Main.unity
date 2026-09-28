@@ -3559,6 +3559,8 @@ MonoBehaviour:
   soundManager: {fileID: 1083739447}
   leftOversContainer: {fileID: 140120891}
   canClick: 0
+  stop: 0
+  toLose: 4
 --- !u!114 &1157305152
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3595,9 +3597,9 @@ MonoBehaviour:
       m_Calls: []
   panel: {fileID: 125408385}
   lm: {fileID: 1157305156}
-  sceneTime: 2
   preemptiveList: {fileID: 11400000, guid: cfc01dd1b4cc99d4d8f0e35d124d578c, type: 2}
   drainedList: {fileID: 11400000, guid: 21cf46f93d5ae27438d1611a8baadecf, type: 2}
+  gameOver: 0
 --- !u!4 &1157305154
 Transform:
   m_ObjectHideFlags: 0
