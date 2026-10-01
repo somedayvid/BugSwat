@@ -83,6 +83,7 @@ public class MosquitoManager : MonoBehaviour
     private void InvokeMosquitoEvent(MosquitoStates state, GameObject mosObj = null)
     {
         if(gm.stop){return;}
+        print(state);
         TriggerDialogue.Invoke(state, mosObj);
     }
 }
