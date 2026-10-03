@@ -147,8 +147,9 @@ public class GameManager : MonoBehaviour
         //iterates the selected dialogue type
         dialogueTypeThreshholds[dt]++;
 
-        if (sceneManager.gameOver || GameOverTest())
+        if (sceneManager.gameOver)
         {
+            canClick = false;
             stop = true;
             soundManager.StopMusic();
             StartCoroutine(sceneManager.Credits());
@@ -157,7 +158,7 @@ public class GameManager : MonoBehaviour
         {
             if(dt != DialogueType.Squashed)
             {
-                print(dt.ToString() + " " + dialogueTypeThreshholds[dt]);
+                // print(dt.ToString() + " " + dialogueTypeThreshholds[dt]);
                 sceneManager.TriggerScene(dt);
                 headManager.ActivateHead();
                 letterBoxingManager.DecreaseSpace();
