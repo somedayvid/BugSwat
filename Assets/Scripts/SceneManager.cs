@@ -22,6 +22,15 @@ public class SceneManager : MonoBehaviour
     public DialogueContainer drainedList;
     private Vector2 preempDrainedIndex = new Vector2(-1,-1);
     public bool gameOver = false;
+
+    public GameObject blackBackground;
+    public GameObject figure;
+    public GameObject upper;
+    public GameObject legs;
+    public GameObject hands;
+
+    private List<GameObject> drainedDisplays;
+
     Dictionary<DialogueType, List<string>> dtStringDict;
 
     /// <summary>
@@ -30,6 +39,8 @@ public class SceneManager : MonoBehaviour
     /// </summary>
     void Start()
     {
+        drainedDisplays = new List<GameObject> {upper, legs, hands};
+
         dtStringDict = new Dictionary<DialogueType, List<string>>();
 
         dtStringDict.Add(DialogueType.Preemptive, FisherYates(preemptiveList.GetList()));
@@ -40,6 +51,8 @@ public class SceneManager : MonoBehaviour
 
     private IEnumerator Intro()
     {
+        blackBackground.SetActive(true);
+
         panel.SetActive(true);
         lm.UpdateLetters("YOU NEVER LISTEN");
         yield return new WaitForSeconds(3.0f);
@@ -55,26 +68,40 @@ public class SceneManager : MonoBehaviour
         lm.StopAnimation();
         panel.SetActive(false);
         sm.ToMain();
+
+        blackBackground.SetActive(false);
     }
 
     public void TriggerScene(DialogueType dt)
     {
         int dictIndex = 0;
+        GameObject makeActiveObject = null;
         switch (dt)
         {
             case DialogueType.Squashed: return;
-            case DialogueType.Preemptive: dictIndex = (int)++preempDrainedIndex.x; break;
-            case DialogueType.Drained: dictIndex = (int)++preempDrainedIndex.y; break;
+            case DialogueType.Preemptive: 
+                dictIndex = (int)++preempDrainedIndex.x; 
+                makeActiveObject = figure;
+                break;
+            case DialogueType.Drained: 
+                dictIndex = (int)++preempDrainedIndex.y;
+                makeActiveObject = drainedDisplays[UnityEngine.Random.Range(0, drainedDisplays.Count)];
+                makeActiveObject.transform.position = new Vector3(UnityEngine.Random.Range(-2.0f, 2.01f),
+                    makeActiveObject.transform.position.y);
+                break;
         }
         if(preempDrainedIndex.x >= 20){ FisherYates(dtStringDict[DialogueType.Preemptive]); }
         if(preempDrainedIndex.y >= 20){ gameOver = true; return; }
         
         string grabbedSentence = dtStringDict[dt][dictIndex];
-        StartCoroutine(PanelAction(grabbedSentence));
+        StartCoroutine(PanelAction(grabbedSentence, makeActiveObject));
     }
 
-    private IEnumerator PanelAction(string sentenceToDisplay)
+    private IEnumerator PanelAction(string sentenceToDisplay, GameObject makeActive)
     {
+        blackBackground.SetActive(true);
+        makeActive.SetActive(true);
+
         sm.ToAlt();
         lm.UpdateLetters(sentenceToDisplay);
         PanelSwitch.Invoke(false);
@@ -84,16 +111,24 @@ public class SceneManager : MonoBehaviour
         PanelSwitch.Invoke(true);
         panel.SetActive(false);
         sm.ToMain();
+
+        blackBackground.SetActive(false);
+        makeActive.SetActive(false);
     }
 
     public IEnumerator Credits()
     {
         lm.StopAnimation();
-        panel.GetComponent<Image>().color = Color.black;
         panel.SetActive(true);
         lm.UpdateLetters("THANK YOU FOR PLAYING");
         yield return new WaitForSeconds(7.0f);
         lm.StopAnimation();
+        Thanks();
+    }
+
+    private void Thanks()
+    {
+        panel.SetActive(true);
         lm.UpdateLetters("GAME MADE POSSIBLE BY DIVI AND DAY");
     }
 
