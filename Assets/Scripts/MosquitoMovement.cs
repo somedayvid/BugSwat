@@ -114,6 +114,7 @@ public class MosquitoMovement : MonoBehaviour
                 timeSucked += Time.deltaTime;
                 if(timeSucked >= timeToFull)
                 {
+                    timeToFull += timeSucked/2;
                     markAnim.SetTrigger("Drained");
                     timeSucked = 0.0f;
                     //a null gameobject differentiates whether a bug is alive or not for the GameManager's event triggers
