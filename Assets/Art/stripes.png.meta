@@ -1,16 +1,25 @@
 fileFormatVersion: 2
-guid: 0d7aa2a64ad51c74e88915b613729cf5
+guid: b51f8246375a74b81b81bf203ad53957
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2844097243946881847
-    second: circlehead_0
+      213: -7349243421452894326
+    second: stripes_0
   - first:
-      213: 3296477073640292938
-    second: circlehead_1
+      213: -2411044149758475081
+    second: stripes_1
   - first:
-      213: -2687390663273690848
-    second: circlehead_2
+      213: -7938355391585067955
+    second: stripes_2
+  - first:
+      213: -7936442840550945109
+    second: stripes_3
+  - first:
+      213: 7421450027410127364
+    second: stripes_4
+  - first:
+      213: -3485924807639638872
+    second: stripes_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,84 +124,71 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WindowsStoreApps
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: circlehead_0
+      name: stripes_0
       rect:
         serializedVersion: 2
-        x: 186
-        y: 391
-        width: 128
-        height: 109
+        x: 0
+        y: 1430
+        width: 1024
+        height: 715
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7331f1cef53487720800000000000000
-      internalID: 2844097243946881847
+      spriteID: a8f7c60db0e320a90800000000000000
+      internalID: -7349243421452894326
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: circlehead_1
+      name: stripes_1
       rect:
         serializedVersion: 2
-        x: 688
-        y: 393
-        width: 125
-        height: 107
+        x: 0
+        y: 715
+        width: 1024
+        height: 715
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a428c88de607fbd20800000000000000
-      internalID: 3296477073640292938
+      spriteID: 7b4ccdbbe104a8ed0800000000000000
+      internalID: -2411044149758475081
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: circlehead_2
+      name: stripes_2
       rect:
         serializedVersion: 2
-        x: 1201
-        y: 385
-        width: 142
-        height: 115
+        x: 0
+        y: 0
+        width: 1024
+        height: 715
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 029cede1e6874bad0800000000000000
-      internalID: -2687390663273690848
+      spriteID: d4cd3cf94db45d190800000000000000
+      internalID: -7938355391585067955
       vertices: []
       indices: 
       edges: []
@@ -201,7 +197,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: adf256bb86cbb49b2b643ebfc06d1b48
     internalID: 0
     vertices: []
     indices: 
@@ -209,11 +205,13 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":3.0},"gridSpriteSize":{"x":1024.0,"y":715.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      circlehead_0: 2844097243946881847
-      circlehead_1: 3296477073640292938
-      circlehead_2: -2687390663273690848
+      stripes_0: -7349243421452894326
+      stripes_1: -2411044149758475081
+      stripes_2: -7938355391585067955
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

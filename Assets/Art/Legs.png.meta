@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: eb683dcd4ac704c97828603d9036c49f
+guid: 632147f74a903451bb1da42cfb0f5278
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1414433494340932581
-    second: spritesheet(2)_0
+      213: -1166598965428788863
+    second: image(1)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: spritesheet(2)_0
+      name: Legs_0
       rect:
         serializedVersion: 2
         x: 0
@@ -126,16 +126,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b1ce46b1b3cee5ce0800000000000000
-      internalID: -1414433494340932581
+      spriteID: 03e529d0ebbf24412854070897cd06f7
+      internalID: -426494691
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spritesheet(2)_1
+      name: Legs_1
       rect:
         serializedVersion: 2
         x: 512
@@ -150,14 +150,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2bd74ac9c76314730aa0eaf2b2466148
-      internalID: -999915283
+      spriteID: 80851ba5249ef489aacd9dde45b33081
+      internalID: 435178428
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spritesheet(2)_2
+      name: Legs_2
       rect:
         serializedVersion: 2
         x: 1024
@@ -172,8 +172,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e27ee977ab7274e7eadc9b571e04e002
-      internalID: 1439622859
+      spriteID: b5183bf0706e944a9ab1c0506e30a4c0
+      internalID: -1610268357
       vertices: []
       indices: 
       edges: []
@@ -182,7 +182,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 65d0c75dc26134ff08368017d7cee7b6
+    spriteID: cf4261ec8abc845ad9e37116f9b84724
     internalID: 0
     vertices: []
     indices: 
@@ -194,9 +194,9 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":1.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      spritesheet(2)_0: -1414433494340932581
-      spritesheet(2)_1: -999915283
-      spritesheet(2)_2: 1439622859
+      Legs_0: -426494691
+      Legs_1: 435178428
+      Legs_2: -1610268357
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

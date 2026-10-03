@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 8a9279e12cc2140d185f9ce47195faca
+guid: e526a02c4fb664dcda660058264ad6e4
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -776,8 +776,8 @@ TextureImporter:
       name: spritesheet_3
       rect:
         serializedVersion: 2
-        x: 2370
-        y: 5022
+        x: 2388
+        y: 5004
         width: 2388
         height: 1668
       alignment: 0
@@ -930,7 +930,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: eefc79909680f4a9c84fd0994227fd43
+    spriteID: d95fe8c010d0c48b88774ac5e68c2e04
     internalID: 0
     vertices: []
     indices: 

@@ -1,16 +1,16 @@
 fileFormatVersion: 2
-guid: 28dead039469544f4acece61ce4df473
+guid: a74e0c86758234c10a19a4951744d92a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5383416932155026978
-    second: spritesheet(3)_0
+      213: -2071131800922814628
+    second: image(4)_0
   - first:
-      213: -76350896270485029
-    second: spritesheet(3)_1
+      213: 800005536183432605
+    second: image(4)_1
   - first:
-      213: -84797973223376944
-    second: spritesheet(3)_2
+      213: -2838896254178758450
+    second: image(4)_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -119,7 +119,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: spritesheet(3)_0
+      name: Hand_0
       rect:
         serializedVersion: 2
         x: 0
@@ -132,16 +132,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ed19311a2d24a45b0800000000000000
-      internalID: -5383416932155026978
+      spriteID: 5d74fd719178f4b57a497e292987a335
+      internalID: -1717860143
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spritesheet(3)_1
+      name: Hand_1
       rect:
         serializedVersion: 2
         x: 512
@@ -154,16 +154,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: bd9d38da34fb0fef0800000000000000
-      internalID: -76350896270485029
+      spriteID: 83aa14277f20f4152ae6f720fb002572
+      internalID: -502470542
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spritesheet(3)_2
+      name: Hand_2
       rect:
         serializedVersion: 2
         x: 1024
@@ -176,10 +176,10 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0d7f85051bcb2def0800000000000000
-      internalID: -84797973223376944
+      spriteID: 2edc4f379b74c4f0f8d8b3b402071476
+      internalID: -1328521496
       vertices: []
       indices: 
       edges: []
@@ -188,7 +188,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: ec80f5cdb74c747a586fdd4348c0577a
+    spriteID: a04fa166d653c4d968c9eaf4af6a16a0
     internalID: 0
     vertices: []
     indices: 
@@ -200,9 +200,9 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":1.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      spritesheet(3)_0: -5383416932155026978
-      spritesheet(3)_1: -76350896270485029
-      spritesheet(3)_2: -84797973223376944
+      Hand_0: -1717860143
+      Hand_1: -502470542
+      Hand_2: -1328521496
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
