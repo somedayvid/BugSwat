@@ -151,7 +151,6 @@ public class MosquitoMovement : MonoBehaviour
             case MosquitoStates.Suck:
                 mosquitoAnim.SetBool("Landed", true);
                 markAnim.gameObject.SetActive(true);
-                print("Im suckin it");
             yield break;
         }
 

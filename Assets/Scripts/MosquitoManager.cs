@@ -44,7 +44,7 @@ public class MosquitoManager : MonoBehaviour
     /// <param name="mosObj">The mosquito's gameobject</param>
     private void Squashed(MosquitoMovement mm, GameObject mosObj, GameObject mark, GameObject bloodSplat)
     {
-        if(gm.canClick){
+        if(gm.canClick || !gm.stop){
             mm.mosquitoAnim.SetBool("Landed", false);
             mm.splat.SetActive(true);
             mm.StopAllCoroutines();

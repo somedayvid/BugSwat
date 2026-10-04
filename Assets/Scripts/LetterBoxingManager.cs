@@ -5,17 +5,16 @@ using UnityEngine.UI;
 
 public class LetterBoxingManager : MonoBehaviour
 {
-
-    float widthScaleLimit = 0.1f;
-    float heightScaleLimit = 0.3f;
+    float widthScaleLimit = 0.10f;
+    float heightScaleLimit = 0.30f;
     Vector2 whToAdd = Vector2.zero;
-    int timesToScale = 20;
+    float timesToScale = 20.00f;
     public Transform mask;
 
     void Start()
     {
-        whToAdd.x = mask.transform.localScale.x/timesToScale;
-        whToAdd.y = mask.transform.localScale.y/timesToScale;
+        whToAdd.x = (mask.transform.localScale.x - widthScaleLimit)/timesToScale;
+        whToAdd.y = (mask.transform.localScale.y - heightScaleLimit)/timesToScale;
     }
 
     public void DecreaseSpace()

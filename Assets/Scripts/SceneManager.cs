@@ -21,6 +21,7 @@ public class SceneManager : MonoBehaviour
     public DialogueContainer preemptiveList;
     public DialogueContainer drainedList;
     private Vector2 preempDrainedIndex = new Vector2(-1,-1);
+    private int preempCounter = 0;
     public bool gameOver = false;
 
     public GameObject blackBackground;
@@ -81,6 +82,7 @@ public class SceneManager : MonoBehaviour
             case DialogueType.Squashed: return;
             case DialogueType.Preemptive: 
                 dictIndex = (int)++preempDrainedIndex.x; 
+                preempCounter++;
                 makeActiveObject = figure;
                 break;
             case DialogueType.Drained: 
@@ -90,7 +92,11 @@ public class SceneManager : MonoBehaviour
                     makeActiveObject.transform.position.y);
                 break;
         }
-        if(preempDrainedIndex.x >= 20){ FisherYates(dtStringDict[DialogueType.Preemptive]); }
+        if(preempDrainedIndex.x >= 20){ 
+            dtStringDict[DialogueType.Preemptive] = FisherYates(dtStringDict[DialogueType.Preemptive]); 
+            preempDrainedIndex.x = 0;
+            dictIndex = (int)preempDrainedIndex.x;
+        }
         if(preempDrainedIndex.y >= 20){ gameOver = true; return; }
         
         string grabbedSentence = dtStringDict[dt][dictIndex];
@@ -106,7 +112,7 @@ public class SceneManager : MonoBehaviour
         lm.UpdateLetters(sentenceToDisplay);
         PanelSwitch.Invoke(false);
         panel.SetActive(true);
-        yield return new WaitForSeconds(base_sceneTime + (preempDrainedIndex.x + preempDrainedIndex.y) * 0.05f);
+        yield return new WaitForSeconds(base_sceneTime + (preempCounter + preempDrainedIndex.y) * 0.05f);
         lm.StopAnimation();
         PanelSwitch.Invoke(true);
         panel.SetActive(false);
@@ -121,7 +127,9 @@ public class SceneManager : MonoBehaviour
         lm.StopAnimation();
         panel.SetActive(true);
         lm.UpdateLetters("THANK YOU FOR PLAYING");
-        yield return new WaitForSeconds(7.0f);
+        yield return new WaitForSeconds(3.5f);
+        panel.SetActive(true);
+        yield return new WaitForSeconds(3.0f);
         lm.StopAnimation();
         Thanks();
     }
@@ -138,10 +146,15 @@ public class SceneManager : MonoBehaviour
         while(n > 1)
         {
             n--;
-            int k = UnityEngine.Random.Range(n, n + 1);
+            int k = UnityEngine.Random.Range(0, n + 1);
             string temp = dia[k];
             dia[k] = dia[n];
             dia[n] = temp;
+        }
+
+        foreach(string thin in dia)
+        {
+            print(thin);
         }
         return dia;
     }

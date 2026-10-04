@@ -53,7 +53,7 @@ public class GameManager : MonoBehaviour
     /// <returns>new WaitForSeconds</returns>
     private IEnumerator SpawnTimer()
     {
-        timeBetweenSpawns = base_timeBetweenSpawns - leftOversContainer.childCount * 0.1f;
+        timeBetweenSpawns = base_timeBetweenSpawns - leftOversContainer.childCount * 0.1f - dialogueTypeThreshholds[DialogueType.Preemptive] * 0.1f;
         if(timeBetweenSpawns <= 1.0f){ timeBetweenSpawns = 1.0f; }
         yield return new WaitForSeconds(timeBetweenSpawns);
         mosquitoManager.SpawnMosquito(RandomSpawnLocation());
@@ -111,7 +111,7 @@ public class GameManager : MonoBehaviour
 
     private void OnPanel(bool canPlayerClick)
     {
-        canClick = canPlayerClick;
+        if(!stop){ canClick = canPlayerClick; }
     }
 
     private void EvaluateTrigger(MosquitoStates ms, GameObject mosObj)

@@ -27,7 +27,6 @@ public class SoundManager : MonoBehaviour
 
     public void ToAlt()
     {
-        mainBGM.volume = 0;
         discordantBGM.volume = volume;
     }
 

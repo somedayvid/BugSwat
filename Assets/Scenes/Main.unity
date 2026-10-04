@@ -7894,15 +7894,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6034212573567868844, guid: 8e8ad7fa26d34ad4989ba9bd92b8357c, type: 3}
       propertyPath: m_Color.b
-      value: 1
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 6034212573567868844, guid: 8e8ad7fa26d34ad4989ba9bd92b8357c, type: 3}
       propertyPath: m_Color.g
-      value: 1
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 6034212573567868844, guid: 8e8ad7fa26d34ad4989ba9bd92b8357c, type: 3}
       propertyPath: m_Color.r
-      value: 1
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 6609739006367874571, guid: 8e8ad7fa26d34ad4989ba9bd92b8357c, type: 3}
       propertyPath: m_IsActive
