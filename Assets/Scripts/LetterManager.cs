@@ -51,8 +51,8 @@ public class LetterManager : MonoBehaviour
     {
         RectTransform rt = anchorObj.GetComponent<RectTransform>();
         rt.anchoredPosition = new Vector3(
-            UnityEngine.Random.Range(50, 60), 
-            UnityEngine.Random.Range(-400, 400));
+            UnityEngine.Random.Range(rt.anchoredPosition.x + 50, rt.anchoredPosition.x + 60), 
+            UnityEngine.Random.Range(rt.anchoredPosition.y - 400, rt.anchoredPosition.y + 400));
         for(int i = 0; i < newSentence.Length; i++)
         {
             letterHolder[i].rectTransform.anchoredPosition = new Vector2(
