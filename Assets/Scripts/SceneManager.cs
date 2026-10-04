@@ -151,11 +151,6 @@ public class SceneManager : MonoBehaviour
             dia[k] = dia[n];
             dia[n] = temp;
         }
-
-        foreach(string thin in dia)
-        {
-            print(thin);
-        }
         return dia;
     }
 }

@@ -50,10 +50,14 @@ public class LetterManager : MonoBehaviour
     public void UpdateLetters(string newSentence)
     {
         RectTransform rt = anchorObj.GetComponent<RectTransform>();
-        rt.anchoredPosition = new Vector3(UnityEngine.Random.Range(-1500,-1500), UnityEngine.Random.Range(-900,901));
+        rt.anchoredPosition = new Vector3(
+            UnityEngine.Random.Range(50, 60), 
+            UnityEngine.Random.Range(-400, 400));
         for(int i = 0; i < newSentence.Length; i++)
         {
-            letterHolder[i].transform.position = new Vector2(anchorObj.position.x + (i * UnityEngine.Random.Range(95,98)), anchorObj.position.y);
+            letterHolder[i].rectTransform.anchoredPosition = new Vector2(
+                i * UnityEngine.Random.Range(95,98), 
+                0f);
             if(newSentence[i] == ' ')
             {
                 letterHolder[i].sprite = null;
